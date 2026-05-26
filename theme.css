@@ -157,10 +157,32 @@ html, body {
 
 .thanks-slide { text-align: left; }
 .thanks-slide h1 {
-    font-size: 3.4em;
+    font-size: 2.4em;
     font-weight: 700;
     color: #fff;
     letter-spacing: -0.04em;
+    margin-bottom: 0.8rem;
+}
+
+/* Embedded video on final slide (Google Drive iframe) */
+.thanks-video {
+    width: 100%;
+    max-width: 720px;
+    aspect-ratio: 16 / 9;
+    margin: 0 auto;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--c-border-strong);
+    box-shadow:
+        0 25px 60px -15px rgba(0, 0, 0, 0.7),
+        0 0 80px rgba(74, 222, 128, 0.08);
+    background: #000;
+}
+.thanks-video iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
 }
 
 /* Spodný footer: text vyššie, logo na vlastnom riadku pod ním vpravo */

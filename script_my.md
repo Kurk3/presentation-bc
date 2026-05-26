@@ -7,9 +7,7 @@
 
 ## Snímka 1 — Titulná
 
-> Dobrý deň, vážená skúšobná komisia. Moje meno je **Adam Kurek** a dovoľte mi predstaviť vám našu prácu spoločne so školiteľom **doc. Michalom Černanským**.
->
-> **Tvorba moderných backendových riešení.**
+> Dobrý deň, vážená skúšobná komisia. Moje meno je **Adam Kurek** a dovoľte mi predstaviť vám našu prácu **Tvorba moderných backendových riešení**, s ktorou mi pomáhal **pán docent Černanský**.
 
 ---
 
@@ -29,7 +27,7 @@
 >
 > - **Analýza ekosystému** — pozreli sme všetky frameworky, databázy, autentifikácie, API štýly, nasadenia.
 > - Následne sme na základe tejto analýzy **určili vhodné technológie** pre náš projekt.
-> - A podľa nich sme ho **vytvorili**.
+> - A na základe tohto výberu sme to **implementovali**.
 > - Nakoniec sme toto riešenie **pretestovali** z hľadiska rýchlosti, škálovateľnosti a bezpečnosti.
 
 ---
