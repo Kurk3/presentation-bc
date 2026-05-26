@@ -1,0 +1,1325 @@
+/* ============================================================
+   UCM Connect — Reveal.js dark theme
+   Čierne pozadie, moderný minimalizmus,
+   maximálny kontrast pre kód a text
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+    /* Background — tmavé, ale o niečo svetlejšie ako čierna */
+    --c-bg: #11111a;
+    --c-bg-2: #16161f;
+    --c-surface: #1c1c27;
+    --c-surface-2: #232333;
+    --c-border: rgba(255, 255, 255, 0.08);
+    --c-border-strong: rgba(255, 255, 255, 0.14);
+
+    /* Text */
+    --c-text: #f1f5f9;
+    --c-text-soft: #cbd5e1;
+    --c-muted: #94a3b8;
+
+    /* Akcenty — hacker green */
+    --c-accent: #4ade80;        /* primárna hackerská zelená */
+    --c-accent-2: #22d3ee;      /* cyan doplnok */
+    --c-hot: #4ade80;           /* highlight pre % v tabuľkách (zelená) */
+    --c-success: #34d399;
+
+    --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+}
+
+/* ============================================================
+   POZADIE — čierne s jemným fialovým glow v rohoch (statické)
+   ============================================================ */
+html, body {
+    background: var(--c-bg);
+}
+
+.reveal {
+    font-family: var(--font-sans);
+    font-size: 30px;
+    font-weight: 400;
+    color: var(--c-text);
+    letter-spacing: -0.005em;
+    background:
+        radial-gradient(ellipse 100% 80% at 0% 0%, rgba(74, 222, 128, 0.18), transparent 60%),
+        radial-gradient(ellipse 60% 45% at 100% 100%, rgba(34, 211, 238, 0.08), transparent 55%),
+        var(--c-bg);
+}
+
+/* Default text-align: left na všetkých slidoch (preference) */
+.reveal .slides,
+.reveal .slides section {
+    text-align: left;
+}
+
+/* ============================================================
+   TYPOGRAFIA
+   ============================================================ */
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4 {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    color: var(--c-text);
+    text-transform: none;
+    letter-spacing: -0.025em;
+    margin: 0 0 0.6em 0;
+    line-height: 1.1;
+}
+
+.reveal h1 {
+    font-size: 3em;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    color: #fff;
+}
+.reveal h2 {
+    font-size: 1.9em;
+    font-weight: 600;
+    margin-bottom: 0.9em;
+    color: #fff;
+}
+.reveal h3 { font-size: 1.3em; }
+.reveal h4 {
+    font-size: 0.92em;
+    color: var(--c-accent);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 1em;
+    margin-bottom: 0.6em;
+}
+
+.reveal h2 .muted,
+.reveal h1 .muted {
+    color: var(--c-accent);
+    font-weight: 400;
+}
+
+.reveal p {
+    line-height: 1.55;
+    color: var(--c-text-soft);
+}
+.reveal strong {
+    color: #fff;
+    font-weight: 600;
+}
+.reveal em {
+    color: var(--c-accent);
+    font-style: normal;
+    font-weight: 500;
+}
+
+/* ============================================================
+   TITLE SLIDE
+   ============================================================ */
+.title-slide {
+    text-align: left;
+    position: relative;
+    height: 100%;
+}
+.title-slide h1 {
+    font-size: 3.6em;
+    font-weight: 700;
+    margin-bottom: 1.2em;
+    color: #fff;
+    letter-spacing: -0.04em;
+}
+.title-slide .author {
+    font-size: 0.7em;
+    color: var(--c-text);
+    margin: 0 0 0.15em 0;
+    font-weight: 400;
+    line-height: 1.4;
+}
+.title-slide .affiliation {
+    font-size: 0.55em;
+    color: var(--c-muted);
+    font-weight: 400;
+    margin: 0.6em 0 0 0;
+    line-height: 1.4;
+}
+.title-slide .year {
+    font-size: 0.55em;
+    color: var(--c-muted);
+    font-family: var(--font-mono);
+    margin: 0.25em 0 0 0;
+    letter-spacing: 0.04em;
+}
+
+.thanks-slide { text-align: left; }
+.thanks-slide h1 {
+    font-size: 3.4em;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.04em;
+}
+
+/* Spodný footer: text vyššie, logo na vlastnom riadku pod ním vpravo */
+.title-footer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2em;
+}
+.title-meta { margin: 0; }
+
+/* UCM logo — vlastný riadok pod textom, zarovnané vpravo */
+.ucm-logo {
+    display: block;
+    align-self: flex-end;
+    width: 120px;
+    height: auto;
+    filter: brightness(0) invert(1);
+    opacity: 0.9;
+    pointer-events: none;
+}
+
+/* ============================================================
+   LISTS
+   ============================================================ */
+.reveal ol,
+.reveal ul {
+    display: block;
+    margin-left: 1.2em;
+}
+.reveal li {
+    margin-bottom: 0.55em;
+    line-height: 1.5;
+    color: var(--c-text-soft);
+}
+
+.reveal ul.big-list,
+.reveal ol.big-list {
+    font-size: 1em;
+    counter-reset: bigcounter;
+    list-style: none !important;
+    list-style-type: none !important;
+    margin-left: 0 !important;
+    padding-left: 0;
+}
+.big-list li {
+    counter-increment: bigcounter;
+    position: relative;
+    padding-left: 2.4em;
+    margin-bottom: 1em;
+}
+.big-list li::before {
+    content: counter(bigcounter, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--c-accent);
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 0.85em;
+}
+
+.compact { font-size: 0.92em; }
+.compact li { margin-bottom: 0.3em; }
+
+.two-col-list {
+    column-count: 2;
+    column-gap: 2em;
+}
+
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.8em;
+    align-items: start;
+    margin-top: 0.8em;
+}
+
+/* ============================================================
+   INLINE CODE
+   ============================================================ */
+.reveal code {
+    font-family: var(--font-mono);
+    background: var(--c-surface);
+    color: var(--c-accent);
+    padding: 0.12em 0.45em;
+    border-radius: var(--radius-sm);
+    font-size: 0.85em;
+    border: 1px solid var(--c-border);
+}
+
+/* ============================================================
+   CODE BLOCKS — IDE-like, maximálny kontrast voči čiernej
+   ============================================================ */
+.reveal pre {
+    width: 100%;
+    margin: 1em 0;
+    font-size: 0.6em;
+    position: relative;
+    background: #050509;
+    border: 1px solid var(--c-border-strong);
+    border-radius: var(--radius-md);
+    box-shadow:
+        0 25px 60px -15px rgba(0, 0, 0, 0.9),
+        0 0 80px rgba(74, 222, 128, 0.10);
+    overflow: hidden;
+}
+
+/* macOS okenné bodky */
+.reveal pre::before {
+    content: '';
+    display: block;
+    position: absolute;
+    top: 16px;
+    left: 18px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ff5f57;
+    box-shadow:
+        20px 0 0 #febc2e,
+        40px 0 0 #28c840;
+    z-index: 2;
+}
+
+.reveal pre code {
+    background: transparent;
+    color: var(--c-text);
+    padding: 2.8em 1.6em 1.4em;
+    display: block;
+    line-height: 1.65;
+    font-family: var(--font-mono);
+    font-weight: 400;
+    border-radius: var(--radius-md);
+}
+
+/* Highlight.js — hacker green paleta na čiernom pozadí */
+.reveal pre .hljs-keyword,
+.reveal pre .hljs-built_in    { color: #4ade80; font-weight: 500; }
+.reveal pre .hljs-string,
+.reveal pre .hljs-attr        { color: #86efac; }
+.reveal pre .hljs-number,
+.reveal pre .hljs-literal     { color: #22d3ee; }
+.reveal pre .hljs-title,
+.reveal pre .hljs-function    { color: #a7f3d0; }
+.reveal pre .hljs-comment     { color: #64748b; font-style: italic; }
+.reveal pre .hljs-meta,
+.reveal pre .hljs-tag         { color: #fbbf24; }
+
+/* ============================================================
+   TABUĽKY — tmavý surface, čisté borders
+   ============================================================ */
+.reveal table.results {
+    margin: 1em auto;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.78em;
+    background: var(--c-surface);
+    border: 1px solid var(--c-border-strong);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    width: 90%;
+    box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.7);
+    color: var(--c-text);
+}
+.reveal table.results th {
+    background: var(--c-surface-2);
+    color: #fff;
+    padding: 0.85em 1.2em;
+    text-align: left;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    border-bottom: 1px solid var(--c-border-strong);
+    letter-spacing: -0.01em;
+}
+.reveal table.results td {
+    padding: 0.7em 1.2em;
+    border-top: 1px solid var(--c-border);
+    color: var(--c-text-soft);
+}
+.reveal table.results td.hot {
+    color: var(--c-hot);
+    font-weight: 600;
+    font-family: var(--font-mono);
+    font-size: 1.05em;
+}
+
+/* ============================================================
+   TECH STACK
+   ============================================================ */
+.tech-stack {
+    list-style: none;
+    margin-left: 0 !important;
+}
+.tech-stack li {
+    padding: 0.6em 1em;
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-left: 3px solid var(--c-accent);
+    margin-bottom: 0.5em;
+    border-radius: var(--radius-sm);
+    font-size: 0.88em;
+    color: var(--c-text);
+}
+.tech-stack li strong {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    color: #fff;
+    display: block;
+}
+.tech-stack .tech-desc {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.78em;
+    color: var(--c-muted);
+    font-weight: 400;
+    margin-top: 0.15em;
+}
+
+/* ============================================================
+   MERMAID
+   ============================================================ */
+.mermaid {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border-strong);
+    padding: 1.4em;
+    border-radius: var(--radius-md);
+    box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.6);
+    text-align: center;
+}
+
+/* ============================================================
+   COMMUNICATION STYLE SELECTION
+   ============================================================ */
+.candidates {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.9em;
+    margin: 0.8em 0 1.4em;
+}
+.candidate {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius-sm);
+    padding: 1em 0.8em;
+    text-align: center;
+    transition: all 0.25s ease;
+}
+.candidate-name {
+    display: block;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 1em;
+    color: #fff;
+    margin-bottom: 0.3em;
+}
+.candidate-desc {
+    display: block;
+    font-size: 0.65em;
+    color: var(--c-muted);
+}
+
+.criteria-list {
+    column-count: 2;
+    column-gap: 2em;
+}
+
+/* Title row s choice-badge */
+.choice-row {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    margin-bottom: 0.5em;
+}
+.choice-row h2 { margin-bottom: 0; }
+
+.choice-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35em 0.9em;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.55em;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 500;
+    border: 1px solid;
+}
+.choice-eliminated {
+    color: #f87171;
+    border-color: rgba(248, 113, 113, 0.45);
+    background: rgba(248, 113, 113, 0.08);
+}
+.choice-chosen {
+    color: var(--c-accent);
+    border-color: var(--c-accent);
+    background: rgba(74, 222, 128, 0.10);
+    box-shadow: 0 0 20px rgba(74, 222, 128, 0.18);
+}
+
+/* Strong variant of arch-bridge-label (po výbere) */
+.arch-bridge-label-strong {
+    font-size: 0.7em !important;
+    font-weight: 700;
+    letter-spacing: 0.15em !important;
+    white-space: nowrap;
+}
+
+/* ============================================================
+   FRAMEWORK SELECTION — language grid + elimination cards
+   ============================================================ */
+.lang-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.7em;
+    margin: 0.8em 0 1.4em;
+}
+.lang-grid.db-grid {
+    grid-template-columns: 1fr 1fr;
+}
+.lang-col {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius-sm);
+    padding: 0.7em 1em;
+    font-size: 0.7em;
+}
+.lang-name {
+    display: block;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--c-accent);
+    margin-bottom: 0.25em;
+    font-size: 0.9em;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+.lang-col span:last-child {
+    color: var(--c-text-soft);
+}
+
+/* Elimination list — vertikálny zoznam kandidátov (framework + tech + dôvod) */
+.elim-list {
+    margin: 1.2em 0;
+}
+.elim-row {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 2.5em;
+    align-items: center;
+    padding: 1.3em 0.5em;
+    border-top: 1px solid var(--c-border);
+}
+
+/* Architecture elim — 3 stĺpce: meno | folder tree | dôvod */
+.arch-elim-row {
+    grid-template-columns: 200px 240px 1fr;
+    gap: 1.4em;
+    align-items: center;
+    padding: 1em 0.4em;
+}
+
+/* Architecture pattern slide layout — folder tree (left, auto width) + reasons (right) */
+.arch-pattern-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2em;
+    margin-top: 0.6em;
+    align-items: start;
+}
+
+/* Folder tree window — macOS chrome (used on MVC chosen + all 3 elim slides) */
+.arch-tree {
+    margin: 0 !important;
+    width: fit-content !important;
+    height: auto !important;
+    font-family: var(--font-mono);
+    font-size: 0.5em !important;
+    line-height: 1.55;
+    color: var(--c-text-soft);
+    background: rgba(8, 8, 13, 0.85) !important;
+    border: 1px solid var(--c-border-strong);
+    border-radius: var(--radius-md);
+    padding: 3.2em 2em 1.6em 1.6em !important;
+    white-space: pre;
+    overflow: hidden;
+    box-shadow:
+        0 25px 60px -15px rgba(0, 0, 0, 0.7),
+        0 0 80px rgba(74, 222, 128, 0.08);
+    position: relative;
+}
+.arch-tree::before {
+    content: '';
+    position: absolute;
+    top: 16px;
+    left: 18px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #ff5f57;
+    box-shadow:
+        18px 0 0 #febc2e,
+        36px 0 0 #28c840;
+}
+
+/* Folder tree (ASCII) štýl */
+.elim-tree {
+    margin: 0;
+    background: rgba(8, 8, 13, 0.7);
+    border: 1px solid var(--c-border-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.65em 0.85em;
+    font-family: var(--font-mono);
+    font-size: 0.42em;
+    line-height: 1.5;
+    color: var(--c-text-soft);
+    white-space: pre;
+    overflow: hidden;
+    box-shadow: none;
+}
+
+/* MVC slide layout — veľký code + folder tree */
+.mvc-layout {
+    display: grid;
+    grid-template-columns: 1.45fr 0.85fr;
+    gap: 1.2em;
+    margin-top: 0.6em;
+    align-items: stretch;
+}
+.mvc-code {
+    margin: 0 !important;
+    font-size: 0.62em !important;
+}
+.mvc-code code {
+    padding: 2.4em 1.4em 1.2em !important;
+}
+.mvc-tree {
+    font-size: 0.5em;
+    padding: 2em 1em 1em;
+    background: rgba(8, 8, 13, 0.85);
+    border: 1px solid var(--c-border-strong);
+    box-shadow:
+        0 25px 60px -15px rgba(0, 0, 0, 0.7),
+        0 0 80px rgba(74, 222, 128, 0.08);
+    border-radius: var(--radius-md);
+    position: relative;
+}
+/* macOS dots header for folder tree */
+.mvc-tree::before {
+    content: '';
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #ff5f57;
+    box-shadow:
+        18px 0 0 #febc2e,
+        36px 0 0 #28c840;
+}
+.elim-row:last-child {
+    border-bottom: 1px solid var(--c-border);
+}
+.elim-row-head h4 {
+    margin: 0 0 0.4em 0;
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 1.1em;
+    text-transform: none;
+    letter-spacing: -0.015em;
+    font-weight: 600;
+}
+.elim-tech {
+    font-family: var(--font-mono);
+    font-size: 0.6em;
+    color: var(--c-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+}
+.elim-reason {
+    color: var(--c-text-soft);
+    font-size: 0.8em;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ============================================================
+   TERMINAL — Live záťažový test (animovaný bombarding API)
+   ============================================================ */
+.terminal {
+    background: #08080d;
+    border: 1px solid var(--c-border-strong);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow:
+        0 25px 60px -15px rgba(0, 0, 0, 0.8),
+        0 0 80px rgba(74, 222, 128, 0.10);
+    margin: 0.6em 0;
+    font-family: var(--font-mono);
+}
+.terminal-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    background: var(--c-surface-2);
+    border-bottom: 1px solid var(--c-border-strong);
+}
+.term-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: inline-block;
+}
+.term-dot.red    { background: #ff5f57; }
+.term-dot.yellow { background: #febc2e; }
+.term-dot.green  { background: #28c840; }
+.term-title {
+    margin-left: 14px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--c-text-soft);
+    letter-spacing: 0.02em;
+}
+
+.terminal-body {
+    padding: 0.9em 1.1em;
+    font-size: 0.42em;
+    line-height: 1.55;
+    color: #d4d4dc;
+    background: #08080d;
+    /* Fixný viewport pre scroll efekt */
+    height: 440px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Infinite scroll container — duplikovaný obsah scrolluje od 0 do -50% (= jeden originálny set),
+   potom seamless prechod späť na 0. Vyzerá ako nekonečný `tail -f`. */
+.terminal-scroll {
+    display: flex;
+    flex-direction: column;
+    animation: terminal-stream 28s linear infinite;
+    will-change: transform;
+}
+@keyframes terminal-stream {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-50%); }
+}
+
+.term-line {
+    display: block;
+    white-space: pre;
+    flex-shrink: 0;
+}
+
+/* Tokeny v riadku */
+.term-prompt { color: var(--c-accent); font-weight: 700; margin-right: 0.4em; }
+.term-info   { color: #7dd3fc; }
+.term-time   { color: #64748b; }
+.term-vu     { color: #c4b5fd; margin: 0 0.6em; }
+.term-get    { color: #4ade80; font-weight: 600; }
+.term-post   { color: #fbbf24; font-weight: 600; }
+.term-200    { color: #4ade80; font-weight: 600; }
+.term-201    { color: #4ade80; font-weight: 600; }
+.term-429    { color: #f87171; font-weight: 600; }
+.term-ms       { color: #fbbf24; }
+.term-ms-fast  { color: #4ade80; }
+.term-cache    { color: #22d3ee; font-style: italic; margin-left: 0.4em; }
+.term-warn     { color: #f87171; font-style: italic; margin-left: 0.4em; }
+.term-dim      { color: #64748b; font-style: italic; }
+.term-stats    { color: #a7f3d0; font-weight: 600; }
+.term-done     { color: var(--c-accent); font-weight: 700; }
+.term-hi       { color: #fff; font-weight: 600; }
+
+/* ============================================================
+   AUTO-STAGE — postupné automatické naskakovanie bodov na slide
+   (spúšťa sa keď reveal pridá .present triedu na sekciu)
+   ============================================================ */
+.auto-stage {
+    opacity: 0;
+}
+.reveal .slides section.present .auto-stage {
+    animation: auto-stage-in 0.4s ease-out forwards;
+    animation-delay: calc(0.15s + var(--i, 0) * var(--step, 0.7s));
+}
+@keyframes auto-stage-in {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================================
+   CLAUDE CODE EXPLORER — Použité nástroje (file tree + content)
+   Sizing in REM (independent of reveal em cascade)
+   ============================================================ */
+.cc-explorer {
+    display: grid;
+    grid-template-columns: 20rem 1fr;
+    gap: 0;
+    background: rgba(8, 8, 13, 0.92);
+    border: 1px solid var(--c-border-strong);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow:
+        0 25px 60px -15px rgba(0, 0, 0, 0.8),
+        0 0 100px rgba(74, 222, 128, 0.10);
+    margin: 0.5rem auto;
+    width: 100%;
+    max-width: 58rem;     /* ~928px — fits within reveal's 960px slide */
+    min-height: 33rem;    /* ~528px */
+    font-family: var(--font-sans);
+}
+
+/* Left sidebar — file tree */
+.cc-tree {
+    background: #0d0d13;
+    border-right: 1px solid var(--c-border-strong);
+    padding: 0;
+    overflow: hidden;
+}
+.cc-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--c-border-strong);
+    padding: 0.7rem 0.6rem 0;
+    gap: 0.25rem;
+}
+.cc-tab {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--c-muted);
+    padding: 0.6rem 1.1rem;
+    border-radius: 0.4rem 0.4rem 0 0;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+}
+.cc-tab-active {
+    color: var(--c-accent);
+    background: rgba(74, 222, 128, 0.10);
+    border-bottom: 2px solid var(--c-accent);
+    margin-bottom: -1px;
+}
+.cc-tree-list,
+.cc-tree-list ul {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0;
+}
+.cc-tree-list {
+    padding: 1rem 0.6rem;
+    line-height: 1.55;
+}
+.cc-tree-list ul {
+    padding-left: 1rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    margin-left: 0.55rem !important;
+    margin-top: 0.2rem !important;
+}
+.cc-tree-list li {
+    margin: 0.18rem 0 !important;
+    color: var(--c-text-soft);
+    font-family: var(--font-mono);
+}
+.cc-folder-name {
+    display: block;
+    color: var(--c-text);
+    padding: 0.4rem 0.55rem;
+    font-weight: 600;
+    font-size: 1.05rem;
+}
+.cc-file {
+    display: block;
+    color: var(--c-text-soft);
+    padding: 0.4rem 0.6rem;
+    border-radius: 0.35rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.cc-file:hover {
+    background: rgba(74, 222, 128, 0.06);
+    color: #fff;
+    transform: translateX(2px);
+}
+.cc-file-active {
+    background: rgba(74, 222, 128, 0.14) !important;
+    color: var(--c-accent) !important;
+    border-left: 3px solid var(--c-accent);
+    margin-left: -3px;
+    padding-left: calc(0.55rem - 3px);
+    font-weight: 600;
+}
+.cc-file-active:hover { transform: none; }
+/* Icons hidden — clean text-only file tree */
+.cc-icon { display: none; }
+
+/* Right content panel */
+.cc-content {
+    padding: 1.1rem 1.4rem;
+    overflow: hidden;
+    position: relative;
+}
+.cc-panel { display: none; }
+.cc-panel-active { display: block; }
+
+.cc-panel-head {
+    display: flex !important;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.5rem;
+}
+.cc-panel-head h3 {
+    margin: 0 !important;
+    font-family: var(--font-mono);
+    font-size: 1.45rem;
+    color: #fff;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+.cc-badge {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    padding: 0.35rem 0.85rem;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--c-text-soft);
+    border: 1px solid var(--c-border);
+    font-weight: 600;
+}
+.cc-badge-agent {
+    background: rgba(74, 222, 128, 0.14);
+    color: var(--c-accent);
+    border-color: rgba(74, 222, 128, 0.5);
+}
+.cc-badge-skill {
+    background: rgba(125, 211, 252, 0.14);
+    color: #7dd3fc;
+    border-color: rgba(125, 211, 252, 0.5);
+}
+.cc-badge-cmd {
+    background: rgba(251, 191, 36, 0.14);
+    color: #fbbf24;
+    border-color: rgba(251, 191, 36, 0.5);
+}
+.cc-badge-rule {
+    background: rgba(196, 181, 253, 0.14);
+    color: #c4b5fd;
+    border-color: rgba(196, 181, 253, 0.5);
+}
+.cc-panel-desc {
+    margin: 0 0 0.9rem 0;
+    color: var(--c-text-soft);
+    font-size: 1rem;
+    line-height: 1.55;
+}
+.cc-code {
+    margin: 0 !important;
+    background: rgba(0, 0, 0, 0.45) !important;
+    border: 1px solid var(--c-border) !important;
+    border-radius: 0.5rem !important;
+    box-shadow: none !important;
+    font-size: 0.85rem !important;
+    padding: 0 !important;
+}
+.cc-code::before { display: none !important; }
+.cc-code code {
+    padding: 1rem 1.3rem !important;
+    background: transparent !important;
+    color: #d4d4dc !important;
+    line-height: 1.6;
+    font-family: var(--font-mono);
+    border-radius: 0 !important;
+}
+
+/* ============================================================
+   SUMMARY GRID — záverečná snímka (Dosiahnuté + Ciele + Rozšírenia + Prínos)
+   ============================================================ */
+.summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.4em;
+    margin-top: 0.6em;
+}
+.summary-col h4 {
+    margin-top: 1.2em;
+}
+.summary-col h4:first-child {
+    margin-top: 0;
+}
+.summary-col ul.compact {
+    font-size: 0.85em;
+}
+
+.summary-prinos {
+    margin-top: 1.2em;
+    padding: 0.9em 1.3em;
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-left: 3px solid var(--c-accent);
+    border-radius: var(--radius-sm);
+    font-size: 0.78em;
+    line-height: 1.5;
+    color: var(--c-text-soft);
+}
+.summary-prinos-label {
+    display: inline-block;
+    color: var(--c-accent);
+    font-weight: 600;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.75em;
+    margin-right: 0.7em;
+}
+
+/* ============================================================
+   QUESTION BLOCK — Otázky a pripomienky k práci
+   ============================================================ */
+.question-block {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border-strong);
+    border-left: 3px solid var(--c-accent);
+    border-radius: var(--radius-sm);
+    padding: 0.9em 1.3em;
+    margin: 0.4em 0 1.1em;
+}
+.question-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.55em;
+    color: var(--c-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    margin-bottom: 0.4em;
+}
+.question-text {
+    margin: 0;
+    color: #fff;
+    font-size: 0.9em;
+    line-height: 1.45;
+    font-style: italic;
+}
+
+/* Security tagy (live security analysis snímka) */
+.term-find-high { color: #f87171; font-weight: 600; }
+.term-find-med  { color: #fbbf24; font-weight: 600; }
+.term-find-low  { color: #22d3ee; font-weight: 600; }
+.term-ok-tag    { color: #4ade80; font-weight: 600; }
+.term-bug-tag   { color: #fbbf24; font-weight: 600; }
+.term-scan-tag  { color: #7dd3fc; font-weight: 500; }
+.term-file      { color: #c4b5fd; font-weight: 500; }
+.term-vuln-tag  { color: #f87171; font-weight: 600; }
+
+/* ============================================================
+   SECURITY GRID — 3 paralelné terminály
+   ============================================================ */
+.security-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.7em;
+    margin-top: 0.4em;
+}
+.security-grid .terminal {
+    margin: 0;
+}
+.terminal-sm .terminal-header {
+    padding: 7px 11px;
+}
+.terminal-sm .term-dot {
+    width: 9px;
+    height: 9px;
+}
+.terminal-sm .term-title {
+    margin-left: 10px;
+    font-size: 10px;
+}
+.terminal-sm .terminal-body {
+    height: 460px;
+    font-size: 0.34em;
+    line-height: 1.55;
+    padding: 0.7em 0.9em;
+}
+
+/* Security terminal — animované commands hore, statický output dole */
+.sec-body {
+    display: flex !important;
+    flex-direction: column;
+    overflow: hidden !important;
+    height: 460px !important;
+    position: static !important;
+}
+.sec-commands {
+    flex: 0 0 auto;
+    margin-bottom: 0.4em;
+}
+.sec-output {
+    flex: 1 1 auto;
+    border-top: 1px dashed rgba(74, 222, 128, 0.25);
+    padding-top: 0.5em;
+}
+.sec-output-title {
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 0.3em;
+}
+
+/* Staged fade-in pre commands (postupné objavovanie) */
+.sec-stage {
+    opacity: 0;
+    animation: sec-line-in 0.4s ease-out forwards;
+    animation-delay: calc(var(--i, 0) * 0.55s);
+}
+@keyframes sec-line-in {
+    from { opacity: 0; transform: translateY(-2px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Tool invocation tagy (Claude Code štýl) */
+.term-tool   { color: var(--c-accent); font-weight: 600; }
+.term-result { color: #64748b; }
+.term-arg    { color: #fde68a; }
+
+/* Stacked node v architektúre (API + tech tag pod ním) */
+.arch-node-stacked {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2em;
+    padding-top: 0.8em;
+    padding-bottom: 0.8em;
+}
+.arch-node-name {
+    font-weight: 600;
+    font-size: 1em;
+}
+.arch-node-tag {
+    font-family: var(--font-sans);
+    font-size: 0.65em;
+    color: var(--c-text-soft);
+    font-weight: 400;
+    margin-top: 0.1em;
+}
+
+/* ============================================================
+   ARCHITECTURE DIAGRAM (custom HTML/SVG, abstraktný)
+   ============================================================ */
+.arch-diagram {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 1em;
+    margin: 2em auto;
+    padding: 2em 1em;
+    color: var(--c-accent);
+}
+
+.arch-cluster {
+    position: relative;
+    padding: 3em 2.4em 2.4em;
+    background: transparent;
+    border: 1px dashed rgba(74, 222, 128, 0.4);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.arch-cluster-deploy {
+    padding-left: 1.6em;
+    padding-right: 1.6em;
+}
+
+.arch-cluster-label {
+    position: absolute;
+    top: 1.1em;
+    left: 50%;
+    transform: translateX(-50%);
+    background: transparent;
+    padding: 0;
+    font-family: var(--font-mono);
+    font-size: 0.55em;
+    color: var(--c-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+}
+
+.arch-node {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border-strong);
+    border-radius: var(--radius-sm);
+    padding: 1em 1.7em;
+    color: var(--c-text);
+    font-weight: 500;
+    font-size: 0.85em;
+    min-width: 130px;
+    text-align: center;
+    font-family: var(--font-mono);
+    transition: all 0.25s ease;
+}
+
+.arch-node-primary {
+    border-color: var(--c-accent);
+    color: var(--c-accent);
+    background: linear-gradient(180deg, rgba(74, 222, 128, 0.08) 0%, var(--c-surface) 100%);
+    box-shadow:
+        0 0 0 1px rgba(74, 222, 128, 0.3),
+        0 0 30px rgba(74, 222, 128, 0.2);
+}
+
+.arch-bridge {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 0.5em;
+    padding: 0 0.3em;
+}
+
+.arch-bridge-label {
+    font-family: var(--font-mono);
+    font-size: 0.55em;
+    color: var(--c-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    text-align: center;
+}
+
+/* Bidirectional šípka — čiara sa roztiahne na celú šírku bridge containera */
+.arch-bridge-arrow {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    color: var(--c-accent);
+}
+.arch-arrow-line {
+    flex: 1;
+    height: 1.5px;
+    background: currentColor;
+}
+.arch-arrow-head {
+    width: 0;
+    height: 0;
+    border-top: 6px solid transparent;
+    border-bottom: 6px solid transparent;
+    flex-shrink: 0;
+}
+.arch-arrow-head.left {
+    border-right: 8px solid currentColor;
+}
+.arch-arrow-head.right {
+    border-left: 8px solid currentColor;
+}
+
+.arch-deploy {
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+
+.arch-branch {
+    width: 60px;
+    height: 260px;
+    margin: 0 0.5em;
+    flex-shrink: 0;
+}
+
+.arch-deploy-services {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1em;
+}
+
+/* ============================================================
+   LEAD / CAPTION / CALLOUT
+   ============================================================ */
+.lead {
+    font-size: 1em;
+    margin-bottom: 1em;
+    color: var(--c-text);
+    text-align: left;
+}
+.caption {
+    font-size: 0.72em;
+    color: var(--c-muted);
+    margin-bottom: 1em;
+    letter-spacing: 0.01em;
+}
+.implementation {
+    margin-top: 1em;
+    padding: 1em 1.4em;
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-left: 3px solid var(--c-accent);
+    border-radius: var(--radius-sm);
+    font-size: 0.82em;
+    color: var(--c-text);
+}
+
+/* ============================================================
+   CONCLUSION
+   ============================================================ */
+.conclusion {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.4em 2em;
+    margin-top: 0.5em;
+}
+.conclusion > div:first-child { grid-row: span 2; }
+.conclusion h4 { margin-bottom: 0.4em; }
+.conclusion p {
+    font-size: 0.82em;
+    line-height: 1.5;
+    color: var(--c-text-soft);
+}
+
+/* ============================================================
+   REVEAL UI
+   ============================================================ */
+.reveal .slide-number {
+    background: var(--c-surface);
+    color: var(--c-text-soft);
+    font-family: var(--font-mono);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius-sm);
+    padding: 0.35em 0.7em;
+    font-size: 0.65em;
+}
+.reveal .progress {
+    color: var(--c-accent);
+    height: 3px;
+    background: rgba(255, 255, 255, 0.05);
+}
+.reveal .controls { color: var(--c-accent); }
+
+.reveal ::selection {
+    background: var(--c-accent);
+    color: var(--c-bg);
+}
+
+@media print {
+    .reveal { background: var(--c-bg) !important; }
+}

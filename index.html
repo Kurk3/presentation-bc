@@ -1,0 +1,2320 @@
+<!doctype html>
+<html lang="sk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tvorba moderných backendových riešení — Adam Kurek</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css" id="theme">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css">
+    <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="reveal">
+    <div class="slides">
+
+        <!-- Snímka 1: Titulná -->
+        <section class="title-slide">
+            <h1>Tvorba moderných<br>backendových riešení</h1>
+            <div class="title-footer">
+                <div class="title-meta">
+                    <p class="author">Adam Kurek</p>
+                    <p class="author">doc. Ing. Michal Černanský, PhD.</p>
+                    <p class="affiliation">FPV – UCM Aplikovaná Informatika</p>
+                    <p class="year">2026</p>
+                </div>
+                <img class="ucm-logo" src="image-cropped.png" alt="UCM — Univerzita sv. Cyrila a Metoda v Trnave">
+            </div>
+            <aside class="notes">
+                Dobrý deň, vážená skúšobná komisia, vážený pán vedúci.
+                Volám sa Adam Kurek a dnes vám predstavíme svoju bakalársku prácu s názvom „Tvorba moderných backendových riešení", ktorú sme vypracovali pod vedením Ing. Michala Černanského, PhD. na Fakulte prírodných vied UCM, v študijnom programe Aplikovaná informatika.
+                Cieľom práce bolo navrhnúť, implementovať a v reálnej prevádzke overiť serverovú časť webovej platformy UCM Connect, ktorá prepája študentov našej katedry.
+            </aside>
+        </section>
+
+        <!-- Snímka 2: Ciele práce -->
+        <section>
+            <h2>Ciele práce</h2>
+            <ul class="big-list">
+                <li class="auto-stage" style="--i:0">Preskúmať súčasné technológie a nástroje pre tvorbu backendových riešení</li>
+                <li class="auto-stage" style="--i:1">Navrhnúť a implementovať serverovú časť softvérového riešenia</li>
+                <li class="auto-stage" style="--i:2">Otestovať a vyhodnotiť riešenie z hľadiska <strong>výkonnosti, škálovateľnosti, bezpečnosti</strong></li>
+            </ul>
+            <aside class="notes">
+                Práca mala tri hlavné ciele.
+                Po prvé – preskúmať súčasné technológie a nástroje, ktoré sa dnes používajú na tvorbu backendových riešení. To znamená analyzovať frameworky, databázy, autentifikačné mechanizmy, API štýly a možnosti nasadenia.
+                Po druhé – na základe tejto analýzy navrhnúť a implementovať konkrétnu serverovú časť softvérového riešenia – v našom prípade backend pre platformu UCM Connect.
+                A po tretie – výsledné riešenie otestovať a vyhodnotiť z hľadiska výkonnosti, škálovateľnosti a bezpečnosti, a to nie v laboratórnych podmienkach, ale priamo na produkčnej infraštruktúre.
+            </aside>
+        </section>
+
+        <!-- Snímka 3: Rozbor východiskového stavu -->
+        <section>
+            <h2>Rozbor východiskového stavu</h2>
+            <ul class="big-list">
+                <li class="auto-stage" style="--i:0">Analýza aktuálneho backend ekosystému (frameworky, databázy, autentifikácia, API štýl, nasadenie)</li>
+                <li class="auto-stage" style="--i:1">Výber vhodných technológií pre vytvorenie backend riešenia</li>
+                <li class="auto-stage" style="--i:2">Zhotovenie backend riešenia na základe analýzy a best-practises</li>
+                <li class="auto-stage" style="--i:3">Testovanie rýchlosti a bezpečnosti backend riešenia</li>
+            </ul>
+            <aside class="notes">
+                Postupovali sme v štyroch krokoch.
+                Najprv sme spravili analýzu súčasného backend ekosystému – pozreli sme sa, aké frameworky, databázy, autentifikačné mechanizmy, API štýly a spôsoby nasadenia sa dnes reálne používajú.
+                Druhým krokom bol systematický výber vhodných technológií pre náš konkrétny prípad – študentskú komunitnú platformu pre jednu katedru.
+                Potom nasledovala samotná implementácia podľa best-practices pre zvolený framework, API štýl a cloudové prostredie.
+                A nakoniec testovanie rýchlosti a bezpečnosti finálneho riešenia.
+                Zámerom bolo, aby každé rozhodnutie bolo podložené – nielen „toto sa nám páči", ale jasným kritériom a porovnaním alternatív.
+            </aside>
+        </section>
+
+        <!-- Snímka 4: UCM Connect (používateľský popis) -->
+        <section>
+            <h2>UCM Connect</h2>
+            <p class="lead"><strong>Študentská komunitná platforma</strong> Katedry informatiky FPV UCM.</p>
+            <h4 class="fragment fade-in">Platforma umožňuje študentom</h4>
+            <ul class="compact">
+                <li class="fragment fade-in">Zdieľať <strong>študijné materiály</strong> (PDF, dokumenty)</li>
+                <li class="fragment fade-in">Zapisovať <strong>otázky zo zápočtov a skúšok</strong></li>
+                <li class="fragment fade-in"><strong>Diskutovať</strong> a radiť si k jednotlivým predmetom</li>
+                <li class="fragment fade-in"><strong>Hodnotiť</strong> obsah od spolužiakov</li>
+                <li class="fragment fade-in">Prepojenie s <strong>Discord</strong> serverom katedry</li>
+            </ul>
+            <aside class="notes">
+                Aplikačnou doménou práce je UCM Connect – študentská komunitná platforma Katedry informatiky FPV UCM.
+                Vznikla z reálnej potreby: ako prváci sme nemali kontakt so staršími ročníkmi a chýbali nám praktické rady k jednotlivým predmetom. Analyzovali sme 56 existujúcich platforiem – Reddit, Discord, Moodle, Discourse, Piazza, Skool a ďalšie – a ani jedna nepokryla naše požiadavky súčasne.
+                Platforma umožňuje študentom zdieľať študijné materiály, zapisovať si otázky zo zápočtov a skúšok, diskutovať a navzájom hodnotiť obsah, plus prepojenie s Discord serverom katedry pre real-time komunikáciu.
+                Na ďalšej snímke ukážeme, čo z toho rieši backendová časť, ktorá je predmetom tejto práce.
+            </aside>
+        </section>
+
+        <!-- Snímka 4b: UCM Connect (Backend) — technický popis -->
+        <section>
+            <h2>UCM Connect <span class="muted">(Backend)</span></h2>
+            <p class="lead"><strong>Serverové rozhranie</strong> poskytujúce funkcionalitu platformy klientskej aplikácii.</p>
+            <div class="two-col">
+                <div class="fragment fade-in">
+                    <h4>Dátový model</h4>
+                    <ul class="compact">
+                        <li><code>User</code> — používatelia</li>
+                        <li><code>Subject</code> — predmety katedry</li>
+                        <li><code>Post</code> — príspevky</li>
+                        <li><code>Comment</code> — komentáre</li>
+                        <li><code>File</code> — nahraté súbory</li>
+                        <li><code>Like</code> — reakcie</li>
+                    </ul>
+                </div>
+                <div class="fragment fade-in">
+                    <h4>Funkcionalita rozhrania</h4>
+                    <ul class="compact">
+                        <li><strong>CRUD operácie</strong> nad entitami</li>
+                        <li><strong>Autentifikácia + autorizácia</strong> (JWT, role)</li>
+                        <li><strong>Nahrávanie súborov</strong></li>
+                        <li><strong>Stránkovanie</strong> a filtrovanie</li>
+                        <li><strong>Globálne ošetrenie chýb</strong></li>
+                        <li><strong>OpenAPI dokumentácia</strong></li>
+                    </ul>
+                </div>
+            </div>
+            <aside class="notes">
+                Predmetom tejto bakalárskej práce je serverová časť — backend, REST API.
+                Dátový model obsahuje šesť entít. User pre používateľov, Subject pre predmety katedry, Post pre samotné príspevky, Comment pre komentáre, File pre nahraté súbory a Like pre reakcie. Každá entita má UUID primárny kľúč a referenčné väzby zabezpečené cudzími kľúčmi.
+                API pokrýva CRUD operácie nad všetkými entitami, autentifikáciu a autorizáciu cez JWT tokeny s riadením prístupu na základe rolí, nahrávanie súborov s validáciou MIME typu, prípony, veľkosti a magic bytes, plus stránkovanie a filtrovanie zoznamov.
+                Konzistentné spracovanie chýb rieši globálny exception handler a celé API je zdokumentované cez OpenAPI špecifikáciu so Swagger UI.
+                Celkovo má API viac ako päťdesiat endpointov v ôsmich kontroléroch.
+            </aside>
+        </section>
+
+        <!-- Snímka 6: Architektúra systému (východiskový stav, abstraktné komponenty) -->
+        <section>
+            <h2>Architektúra systému</h2>
+            <div class="arch-diagram fragment fade-in">
+                <!-- Vercel cluster -->
+                <div class="arch-cluster">
+                    <span class="arch-cluster-label">Vercel</span>
+                    <div class="arch-node arch-node-primary">Vue</div>
+                </div>
+
+                <!-- Komunikácia bridge (CSS arrow stretching full width) -->
+                <div class="arch-bridge">
+                    <span class="arch-bridge-label">Komunikácia</span>
+                    <div class="arch-bridge-arrow">
+                        <span class="arch-arrow-head left"></span>
+                        <span class="arch-arrow-line"></span>
+                        <span class="arch-arrow-head right"></span>
+                    </div>
+                </div>
+
+                <!-- Deployment cluster -->
+                <div class="arch-cluster arch-cluster-deploy">
+                    <span class="arch-cluster-label">Deployment</span>
+                    <div class="arch-deploy">
+                        <div class="arch-node arch-node-primary">API</div>
+                        <svg class="arch-branch" viewBox="0 0 60 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0 110 L30 110 L30 30 L60 30" stroke="currentColor" stroke-width="1.5" fill="none" />
+                            <path d="M30 110 L60 110" stroke="currentColor" stroke-width="1.5" fill="none" />
+                            <path d="M30 110 L30 190 L60 190" stroke="currentColor" stroke-width="1.5" fill="none" />
+                        </svg>
+                        <div class="arch-deploy-services">
+                            <div class="arch-node">Database</div>
+                            <div class="arch-node">File Storage</div>
+                            <div class="arch-node">Auth</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <aside class="notes">
+                Architektonickým východiskom je trojvrstvový systém. Klientska časť — Vue aplikácia — je nasadená cez Vercel; máme paralelnú vetvu vývoja s frontendovým kolegom.
+                Backend pozostáva zo serverového rozhrania (API), databázy, úložiska súborov a autentifikačnej služby. API tvorí centrálny komunikačný bod: klient komunikuje výhradne s ním a API deleguje ďalšie operácie na podporné komponenty.
+                Vedome zatiaľ nešpecifikujeme konkrétne technológie – výber frameworku, databázy, autentifikačného mechanizmu a úložiska súborov budeme riešiť ako samostatné rozhodnutia v ďalšej časti práce.
+            </aside>
+        </section>
+
+        <!-- Snímka 7: Výber komunikačného štýlu — úvod a kandidáti -->
+        <section style="--step: 0.2s;">
+            <h2>Výber komunikačného štýlu</h2>
+            <p class="lead">Ako bude server komunikovať s klientskou aplikáciou v prehliadači?</p>
+            <h4 class="auto-stage" style="--i:0">Štyri kandidáti</h4>
+            <div class="candidates">
+                <div class="candidate auto-stage" style="--i:1"><span class="candidate-name">SOAP</span><span class="candidate-desc">XML protokol</span></div>
+                <div class="candidate auto-stage" style="--i:2"><span class="candidate-name">gRPC</span><span class="candidate-desc">binárny RPC</span></div>
+                <div class="candidate auto-stage" style="--i:3"><span class="candidate-name">GraphQL</span><span class="candidate-desc">dopytovací jazyk</span></div>
+                <div class="candidate auto-stage" style="--i:4"><span class="candidate-name">REST</span><span class="candidate-desc">HTTP + JSON</span></div>
+            </div>
+            <h4 class="auto-stage" style="--i:5">Kritériá hodnotenia</h4>
+            <ul class="compact criteria-list">
+                <li class="auto-stage" style="--i:6">Kompatibilita s prehliadačom</li>
+                <li class="auto-stage" style="--i:7">HTTP cachovanie</li>
+                <li class="auto-stage" style="--i:8">Jednoduchosť ladenia</li>
+            </ul>
+            <aside class="notes">
+                Po výbere frameworku a databázy sme riešili ďalšie kritické rozhodnutie — ako bude server komunikovať s klientskou aplikáciou.
+                Analyzovali sme štyri najrozšírenejšie paradigmy. Postupne ich teraz prejdeme, ukážeme jednoduchý príklad každej a vysvetlíme, prečo sme tri vylúčili a zvolili práve REST.
+                Hodnotili sme ich podľa štyroch kritérií: či s nimi prehliadač natívne pracuje, či vieme využiť štandardný HTTP caching, ako sú integrované so Spring Boot a ako jednoducho sa dajú ladiť počas vývoja.
+            </aside>
+        </section>
+
+        <!-- Snímka 8: SOAP — eliminované -->
+        <section>
+            <div class="choice-row">
+                <h2>SOAP</h2>
+                <span class="choice-badge choice-eliminated">eliminované</span>
+            </div>
+            <p class="caption">Protokol pre výmenu štruktúrovaných XML správ s formálnym kontraktom (WSDL).</p>
+            <div class="two-col">
+                <div>
+                    <pre><code class="language-xml" data-trim>&lt;soap:Envelope xmlns:soap="..."&gt;
+  &lt;soap:Header/&gt;
+  &lt;soap:Body&gt;
+    &lt;ucm:GetPost xmlns:ucm="..."&gt;
+      &lt;ucm:PostId&gt;uuid-1234&lt;/ucm:PostId&gt;
+    &lt;/ucm:GetPost&gt;
+  &lt;/soap:Body&gt;
+&lt;/soap:Envelope&gt;</code></pre>
+                </div>
+                <div class="fragment fade-in">
+                    <h4>Kedy je vhodný</h4>
+                    <ul class="compact">
+                        <li><strong>Enterprise B2B integrácie</strong></li>
+                        <li>Banky, poisťovne, štátna správa</li>
+                        <li>Systémy s prísnymi formálnymi kontraktmi</li>
+                    </ul>
+                    <h4 class="fragment fade-in">Prečo nie pre nás</h4>
+                    <ul class="compact fragment fade-in">
+                        <li>Ťažkopádny XML formát + vysoká réžia</li>
+                        <li>Komplexné WSDL kontrakty</li>
+                        <li>Overhead pre jednoduchú platformu</li>
+                    </ul>
+                </div>
+            </div>
+            <aside class="notes">
+                SOAP je tradičný protokol postavený na výmene štruktúrovaných XML správ. Vidíte na ľavej strane jednoduchú požiadavku na získanie príspevku — aj pre triviálnu operáciu má niekoľko riadkov hlavičiek, namespace deklarácií a XML envelope.
+                Tento protokol je navrhnutý pre striktnú integráciu vnútropodnikových systémov, kde sú dôležité formálne kontrakty cez WSDL.
+                Pre študentskú platformu s jednoduchými operáciami je prenosová réžia XML zbytočne veľká a vývojový cyklus by sa neúmerne predĺžil. Preto SOAP eliminujeme.
+            </aside>
+        </section>
+
+        <!-- Snímka 9: gRPC — eliminované -->
+        <section>
+            <div class="choice-row">
+                <h2>gRPC</h2>
+                <span class="choice-badge choice-eliminated">eliminované</span>
+            </div>
+            <p class="caption">Binárny RPC framework od Google. Definuje kontrakt v <code>.proto</code> a komunikuje cez Protocol Buffers.</p>
+            <div class="two-col">
+                <div>
+                    <pre><code class="language-protobuf" data-trim>service PostService {
+  rpc GetPost(GetPostRequest) returns (Post);
+}
+
+message GetPostRequest {
+  string post_id = 1;
+}
+
+message Post {
+  string id = 1;
+  string title = 2;
+  string author_id = 3;
+}</code></pre>
+                </div>
+                <div class="fragment fade-in">
+                    <h4>Kedy je vhodný</h4>
+                    <ul class="compact">
+                        <li><strong>Mikroservisná komunikácia</strong> (server-to-server)</li>
+                        <li>Vysoký výkon, nízka latencia</li>
+                        <li>Streaming dát (bidirectional)</li>
+                        <li>Interná infraštruktúra</li>
+                    </ul>
+                    <h4 class="fragment fade-in">Prečo nie pre nás</h4>
+                    <ul class="compact fragment fade-in">
+                        <li>Prehliadače gRPC natívne nepodporujú</li>
+                        <li>Vyžaduje proxy server (gRPC-Web)</li>
+                        <li>Binárny formát = zlé ladenie v prehliadači</li>
+                    </ul>
+                </div>
+            </div>
+            <aside class="notes">
+                gRPC poskytuje excelentný výkon vďaka binárnemu formátu Protocol Buffers. Vidíte ukážku .proto súboru — definuje sa služba, jej metódy a typy správ.
+                Na strane servera by to bolo skvelé, ale prehliadače natívne nedokážu hovoriť priamo gRPC protokolom. Vyžadovalo by to nasadenie dodatočného proxy servera (gRPC-Web), čo zvyšuje komplexnosť architektúry.
+                Druhý problém je ladenie — binárny formát na drôte sa nedá jednoducho prečítať v DevTools prehliadača. Pri vývoji a debuggingu by to bola výrazná prekážka.
+                gRPC je excelentná voľba pre komunikáciu medzi službami v backende, ale nie pre frontend-backend cez prehliadač. Eliminované.
+            </aside>
+        </section>
+
+        <!-- Snímka 10: GraphQL — eliminované (najsilnejší konkurent) -->
+        <section>
+            <div class="choice-row">
+                <h2>GraphQL</h2>
+                <span class="choice-badge choice-eliminated">eliminované</span>
+            </div>
+            <p class="caption">Dopytovací jazyk od Meta. Klient si v jednom requeste vyžiada presne tie polia a entity, ktoré potrebuje.</p>
+            <div class="two-col">
+                <div>
+                    <pre><code class="language-graphql" data-trim>query {
+  post(id: "uuid-1234") {
+    title
+    author {
+      name
+      posts(limit: 5) {
+        title
+        likes
+      }
+    }
+    comments {
+      text
+      author { name }
+    }
+  }
+}</code></pre>
+                </div>
+                <div class="fragment fade-in">
+                    <h4>Kedy je vhodný</h4>
+                    <ul class="compact">
+                        <li><strong>Mobilné aplikácie</strong> šetriace dáta</li>
+                        <li>Komplexné, hlboko prepojené entity</li>
+                        <li>Viacero klientov s rôznymi potrebami</li>
+                    </ul>
+                    <h4 class="fragment fade-in">Prečo nie pre nás</h4>
+                    <ul class="compact fragment fade-in">
+                        <li>Strata HTTP cachovania (všetko cez POST)</li>
+                        <li>Jednoduchý relačný model to nevyžaduje</li>
+                    </ul>
+                </div>
+            </div>
+            <aside class="notes">
+                GraphQL bol najsilnejší konkurent. Je to dopytovací jazyk, ktorý umožňuje klientovi presne špecifikovať, ktoré polia a z ktorých prepojených entít chce. Vidíte ukážku query — v jednom requeste získa post, autora s jeho ďalšími postami, a komentáre s ich autormi.
+                Toto by bolo mimoriadne užitočné napríklad pre mobilnú aplikáciu, ktorá šetri dáta, alebo pri komplexných doménach s desiatkami prepojených entít. Naša doména má šesť entít a jednoduché vzťahy — komplexnosť GraphQL nepotrebujeme.
+                Hlavný dôvod eliminácie je však strata HTTP cachovania. GraphQL používa jediný endpoint cez POST metódu, takže prehliadač nemôže cachovať odpovede podľa URL. Pri opakovanom otváraní rovnakých príspevkov by sa pri REST API zobrazila cachovaná verzia, pri GraphQL nie.
+                Druhý dôvod je integrácia so Spring Boot — schémy a resolvery treba definovať manuálne, zatiaľ čo REST získame takmer zadarmo cez anotácie.
+            </aside>
+        </section>
+
+        <!-- Snímka 11: REST API — zvolené -->
+        <section>
+            <div class="choice-row">
+                <h2>REST API</h2>
+                <span class="choice-badge choice-chosen">zvolené</span>
+            </div>
+            <p class="caption">Architektonický štýl postavený nad HTTP. Zdroje sú identifikované cez URL, operácie cez metódy (GET, POST, PUT, DELETE), dáta v JSON.</p>
+            <div class="two-col">
+                <div>
+                    <pre><code class="language-http" data-trim>GET /api/v1/posts/uuid-1234
+Accept: application/json
+
+→ 200 OK
+{
+  "id": "uuid-1234",
+  "title": "Skúškové otázky z DBs",
+  "author": "adam.kurek",
+  "likes": 12
+}</code></pre>
+                </div>
+                <div class="fragment fade-in">
+                    <h4>Prečo zvolené</h4>
+                    <ul class="compact">
+                        <li>Natívna podpora v prehliadači</li>
+                        <li><strong>HTTP cachovanie</strong> cez GET + URL</li>
+                        <li>Ľudsky čitateľný JSON — jednoduché ladenie</li>
+                        <li>Automatická OpenAPI dokumentácia</li>
+                    </ul>
+                </div>
+            </div>
+            <aside class="notes">
+                A toto je REST. Jednoduchá HTTP požiadavka — GET na URL identifikujúcu zdroj, server vracia JSON s dátami. Žiadne envelope, žiadny binárny formát, nič navyše.
+                Prečo sme zvolili REST. Prehliadač podporuje HTTP natívne, takže nepotrebujeme žiadnu prekladovú vrstvu. Štandardná metóda GET na unikátne URL umožňuje prehliadaču a CDN cachovať odpovede — pri opakovanom otváraní zoznamu predmetov sa môžu načítať z lokálnej cache prehliadača.
+                JSON je ľudsky čitateľný, takže pri ladení vidíme v Network paneli presne, čo sa posiela.
+                Spring Boot podporuje REST natívne cez @RestController anotácie, knižnica Springdoc OpenAPI navyše automaticky generuje dokumentáciu, ktorú mohli frontendový vývojár konzumovať a generovať si TypeScript typy.
+                REST je pre tento typ projektu jednoznačná voľba.
+            </aside>
+        </section>
+
+        <!-- Snímka 12: Aktualizovaná architektúra — Komunikácia → REST API -->
+        <section>
+            <h2>Architektúra systému <span class="muted">(po výbere)</span></h2>
+            <div class="arch-diagram fragment fade-in">
+                <div class="arch-cluster">
+                    <span class="arch-cluster-label">Vercel</span>
+                    <div class="arch-node arch-node-primary">Vue</div>
+                </div>
+
+                <div class="arch-bridge">
+                    <span class="arch-bridge-label arch-bridge-label-strong">REST API</span>
+                    <div class="arch-bridge-arrow">
+                        <span class="arch-arrow-head left"></span>
+                        <span class="arch-arrow-line"></span>
+                        <span class="arch-arrow-head right"></span>
+                    </div>
+                </div>
+
+                <div class="arch-cluster arch-cluster-deploy">
+                    <span class="arch-cluster-label">Deployment</span>
+                    <div class="arch-deploy">
+                        <div class="arch-node arch-node-primary">API</div>
+                        <svg class="arch-branch" viewBox="0 0 60 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0 110 L30 110 L30 30 L60 30" stroke="currentColor" stroke-width="1.5" fill="none" />
+                            <path d="M30 110 L60 110" stroke="currentColor" stroke-width="1.5" fill="none" />
+                            <path d="M30 110 L30 190 L60 190" stroke="currentColor" stroke-width="1.5" fill="none" />
+                        </svg>
+                        <div class="arch-deploy-services">
+                            <div class="arch-node">Database</div>
+                            <div class="arch-node">File Storage</div>
+                            <div class="arch-node">Auth</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <aside class="notes">
+                Po výbere komunikačného štýlu môžeme aktualizovať architektonický pohľad. Abstraktnú „Komunikáciu" medzi Vue a API teraz nahrádza konkrétny REST API kontrakt.
+                Zvyšok diagramu je rovnaký — postupne budeme v ďalších rozhodnutiach špecifikovať aj databázu, autentifikačnú službu a úložisko súborov.
+            </aside>
+        </section>
+
+        <!-- Snímka 13: Výber backendového frameworku — úvod -->
+        <section>
+            <h2>Výber backendového frameworku</h2>
+            <p class="lead">Aký jazyk a framework použijeme pre samotnú API službu?</p>
+            <h4 class="fragment fade-in">12 kandidátov v 6 jazykoch</h4>
+            <div class="lang-grid">
+                <div class="lang-col fragment fade-up">
+                    <span class="lang-name">Python</span>
+                    <span>Flask · Django</span>
+                </div>
+                <div class="lang-col fragment fade-up">
+                    <span class="lang-name">Node.js</span>
+                    <span>Express · Fastify · Koa · Nest.js</span>
+                </div>
+                <div class="lang-col fragment fade-up">
+                    <span class="lang-name">Java</span>
+                    <span>Spring Boot · Quarkus</span>
+                </div>
+                <div class="lang-col fragment fade-up">
+                    <span class="lang-name">C#</span>
+                    <span>ASP.NET Core</span>
+                </div>
+                <div class="lang-col fragment fade-up">
+                    <span class="lang-name">PHP</span>
+                    <span>Laravel · Symfony</span>
+                </div>
+                <div class="lang-col fragment fade-up">
+                    <span class="lang-name">Ruby</span>
+                    <span>Ruby on Rails</span>
+                </div>
+            </div>
+            <h4 class="fragment fade-in">Kritériá hodnotenia</h4>
+            <ul class="compact criteria-list">
+                <li class="fragment fade-in">Typová bezpečnosť</li>
+                <li class="fragment fade-in">Cloudová integrácia (AWS)</li>
+                <li class="fragment fade-in">ORM + migrácie + transakcie</li>
+                <li class="fragment fade-in">Automatická OpenAPI dokumentácia</li>
+                <li class="fragment fade-in">Podpora AI nástrojov pri generovaní kódu</li>
+                <li class="fragment fade-in">Predchádzajúce skúsenosti</li>
+            </ul>
+            <aside class="notes">
+                Analyzovali sme dvanásť frameworkov v šiestich jazykových ekosystémoch. Hodnotili sme ich podľa ôsmich kritérií — najdôležitejšie boli typová bezpečnosť, kvalita ORM, integrácia s AWS a podpora AI nástrojov.
+                Postupne ich teraz prejdeme v troch fázach eliminácie.
+            </aside>
+        </section>
+
+        <!-- Snímka 14: Minimalistické frameworky — eliminované -->
+        <section>
+            <div class="choice-row">
+                <h2>Minimalistické frameworky</h2>
+                <span class="choice-badge choice-eliminated">eliminované</span>
+            </div>
+            <p class="caption"><strong>Express.js · Fastify · Koa · Flask</strong> — poskytujú iba HTTP routing, všetko ostatné si treba doinštalovať.</p>
+            <div class="two-col">
+                <div>
+                    <pre><code class="language-javascript" data-trim>// Express.js — len HTTP routing
+const express = require('express');
+const app = express();
+
+app.get('/api/v1/posts/:id', (req, res) => {
+  // auth?  validácia?  ORM?  migrácie?
+  // všetko si poskladáš z 3rd-party knižníc
+  res.json({ id: req.params.id });
+});
+
+app.listen(3000);</code></pre>
+                </div>
+                <div class="fragment fade-in">
+                    <h4>Kedy sú vhodné</h4>
+                    <ul class="compact">
+                        <li>Malé prototypy, microservices</li>
+                        <li>Maximálna flexibilita a kontrola</li>
+                        <li>Skúsený tím, ktorý vie čo vyberá</li>
+                    </ul>
+                    <h4 class="fragment fade-in">Prečo nie pre nás</h4>
+                    <ul class="compact fragment fade-in">
+                        <li>Treba zložiť auth, validáciu, ORM, migrácie ručne</li>
+                        <li>Vysoké riziko nekonzistentnosti</li>
+                        <li>Dlhý čas konfigurácie pred prvou funkciou</li>
+                    </ul>
+                </div>
+            </div>
+            <aside class="notes">
+                Prvá kategória sú minimalistické frameworky — Express.js, Fastify, Koa v Node.js a Flask v Pythone. Robia jednu vec: rozdeľujú HTTP požiadavky na funkcie. Všetko ostatné — autentifikáciu, validáciu vstupov, ORM, migrácie databázy — si musíš nainštalovať a integrovať z knižníc tretích strán.
+                Pre skúsený tím a malé microservices je to skvelé. Pre študentský projekt s obmedzeným časom a požiadavkou na robustné bezpečnostné mechanizmy by to znamenalo dlhú konfiguráciu a riziko, že niečo zlým spôsobom poskladáme.
+                Máme osobnú skúsenosť s Flaskom z iných projektov — a práve táto skúsenosť ma utvrdila, že bez vopred definovanej štruktúry pri väčšom systéme rýchlo vzniká nekonzistentný kód.
+            </aside>
+        </section>
+
+        <!-- Snímka 15: Dynamicky typované — eliminované -->
+        <section>
+            <div class="choice-row">
+                <h2>Dynamicky typované jazyky</h2>
+                <span class="choice-badge choice-eliminated">eliminované</span>
+            </div>
+            <p class="caption"><strong>Django · Laravel · Symfony · Ruby on Rails</strong> — robustné frameworky, ale jazyk nemá statické typovanie.</p>
+            <div class="two-col">
+                <div>
+                    <pre><code class="language-python" data-trim># Django (Python) — typo sa odhalí až za behu
+def get_post(post_id: str):
+    post = Post.objects.get(id=post_id)
+
+    # preklep: 'titel' miesto 'title'
+    return { "title": post.titel }
+
+# → AttributeError pri prvom volaní
+# IDE ani kompilátor neupozorní vopred</code></pre>
+                </div>
+                <div class="fragment fade-in">
+                    <h4>Kedy sú vhodné</h4>
+                    <ul class="compact">
+                        <li>Rapid prototyping</li>
+                        <li>Skript-orientovaný vývoj</li>
+                        <li>Skúsený developer, ktorý má všetko v hlave</li>
+                    </ul>
+                    <h4 class="fragment fade-in">Prečo nie pre nás</h4>
+                    <ul class="compact fragment fade-in">
+                        <li>Chyby sa odhalia až <strong>za behu</strong></li>
+                        <li>Slabšia podpora AI nástrojov (chýba typový kontext)</li>
+                        <li>Žiadne predchádzajúce skúsenosti s týmito ekosystémami</li>
+                    </ul>
+                </div>
+            </div>
+            <aside class="notes">
+                Druhá fáza eliminácie — frameworky postavené na dynamicky typovaných jazykoch. Sú technicky vyspelé, majú kvalitné ORM ako Django alebo Eloquent v Laraveli. Problém je samotný jazyk.
+                Príklad na obrazovke: jednoduchá funkcia v Django, ktorá načíta príspevok a vráti jeho titul. Preklep v názve atribútu — „titel" namiesto „title" — sa neodhalí ani v IDE ani pri kompilácii. Zistíme to až keď niekto zavolá tento endpoint a aplikácia vyhodí AttributeError.
+                Druhý dôvod je dôležitý pre dnešný spôsob vývoja: statický typing dáva AI nástrojom presný kontext o dátových typoch, takže generujú spoľahlivejší kód. Pri dynamickom typovaní si AI musí typ uhádnuť.
+                Z toho dôvodu sme vylúčili Django, Laravel, Symfony aj Ruby on Rails.
+            </aside>
+        </section>
+
+        <!-- Snímka 16: Staticky typované — užšia voľba — eliminované -->
+        <section>
+            <div class="choice-row">
+                <h2>Staticky typovaná užšia voľba</h2>
+                <span class="choice-badge choice-eliminated">eliminované</span>
+            </div>
+            <p class="caption">Z užšej voľby zostali tri kandidáti, každý so svojou špecifickou prekážkou.</p>
+            <div class="elim-list">
+                <div class="elim-row fragment fade-up">
+                    <div class="elim-row-head">
+                        <h4>Nest.js</h4>
+                        <span class="elim-tech">TypeScript · Node.js</span>
+                    </div>
+                    <p class="elim-reason">Node.js runtime je <strong>single-threaded</strong> — menej vhodný pre súbežné spracovanie požiadaviek oproti viacvláknovej Java Virtual Machine.</p>
+                </div>
+                <div class="elim-row fragment fade-up">
+                    <div class="elim-row-head">
+                        <h4>Quarkus</h4>
+                        <span class="elim-tech">Java</span>
+                    </div>
+                    <p class="elim-reason"><strong>Mladá platforma</strong> (2019) — menší ekosystém, obmedzená dokumentácia, menej tutoriálov. Nevhodný pre prvotné nasadenie na produkciu.</p>
+                </div>
+                <div class="elim-row fragment fade-up">
+                    <div class="elim-row-head">
+                        <h4>ASP.NET Core</h4>
+                        <span class="elim-tech">C# · .NET</span>
+                    </div>
+                    <p class="elim-reason">Výborný framework, ale primárne <strong>orientovaný na Azure</strong>. Plánovaná infraštruktúra je AWS — viazanie na Microsoft ekosystém by nedávalo zmysel.</p>
+                </div>
+            </div>
+            <aside class="notes">
+                Po dvoch elimináciách zostali štyri kandidáti so statickým typovaním: Spring Boot, Nest.js, Quarkus a ASP.NET Core.
+                Nest.js sme vylúčili napriek tomu, že má TypeScript. Node.js runtime je jednovláknový — pre súbežné spracovanie HTTP požiadaviek menej vhodný ako viacvláknová JVM.
+                Quarkus je výborný framework optimalizovaný pre kontajnery, ale je relatívne mladý — bol vydaný v roku 2019. Menší ekosystém a menej tutoriálov by spomalili vývoj.
+                ASP.NET Core je výkonný framework, dokonca v benchmarkoch často prekonáva Spring Boot. Vylúčili sme ho preto, že je primárne orientovaný na Microsoft Azure, zatiaľ čo plánovaná cloudová infraštruktúra projektu je Amazon Web Services.
+                Zostali jeden — Spring Boot.
+            </aside>
+        </section>
+
+        <!-- Snímka 17: Spring Boot — zvolené -->
+        <section>
+            <div class="choice-row">
+                <h2>Spring Boot</h2>
+                <span class="choice-badge choice-chosen">zvolené</span>
+            </div>
+            <p class="caption">Najpoužívanejší enterprise framework v Java ekosystéme. Statický typing + rozsiahly modulárny ekosystém.</p>
+            <div class="two-col">
+                <div>
+                    <pre><code class="language-java" data-trim>@RestController
+@RequestMapping("/api/v1/posts")
+public class PostController {
+
+    @GetMapping("/{id}")
+    public ResponseEntity&lt;PostDto&gt; getPost(
+        @PathVariable UUID id
+    ) {
+        return ResponseEntity.ok(
+            postService.findById(id)
+        );
+    }
+}</code></pre>
+                </div>
+                <div class="fragment fade-in">
+                    <h4>Prečo zvolené</h4>
+                    <ul class="compact">
+                        <li><strong>Statický typing</strong> (Java) — chyby v kompilácii</li>
+                        <li><strong>Spring Security</strong> — autentifikácia + autorizácia</li>
+                        <li><strong>Spring Data JPA</strong> — ORM s migráciami</li>
+                        <li><strong>Spring Cloud AWS</strong> — natívna AWS integrácia</li>
+                        <li><strong>Springdoc OpenAPI</strong> — automatická dokumentácia</li>
+                        <li>Predchádzajúce skúsenosti s Java ekosystémom</li>
+                    </ul>
+                </div>
+            </div>
+            <aside class="notes">
+                Toto je Spring Boot. Jednoduchý kontrolér — anotácia označí triedu ako REST handler, ďalšia anotácia mapuje URL a metóda vracia DTO, ktoré Spring automaticky serializuje do JSON-u.
+                Spring Boot pokrýva všetky moduly, ktoré sme pre projekt potreboval: Spring Security pre autentifikáciu, Spring Data JPA pre objektovo-relačné mapovanie, Spring Cloud AWS pre integráciu s S3, Cognito a RDS, a Springdoc OpenAPI pre automatickú dokumentáciu API.
+                Java ako staticky typovaný jazyk znamená, že kompilátor odhalí typové chyby ešte pred spustením aplikácie. Pri použití AI nástrojov to znamená kvalitnejší generovaný kód, pretože nástroj má presný kontext.
+                A v neposlednom rade — mali sme už predchádzajúce skúsenosti s Java ekosystémom, takže sme mohli stavať na existujúcich znalostiach namiesto učenia sa novej syntaxe.
+            </aside>
+        </section>
+
+        <!-- Snímka 18: Architektúra systému (API → Spring Boot) -->
+        <section>
+            <h2>Architektúra systému <span class="muted">(po výbere)</span></h2>
+            <div class="arch-diagram fragment fade-in">
+                <div class="arch-cluster">
+                    <span class="arch-cluster-label">Vercel</span>
+                    <div class="arch-node arch-node-primary">Vue</div>
+                </div>
+
+                <div class="arch-bridge">
+                    <span class="arch-bridge-label arch-bridge-label-strong">REST API</span>
+                    <div class="arch-bridge-arrow">
+                        <span class="arch-arrow-head left"></span>
+                        <span class="arch-arrow-line"></span>
+                        <span class="arch-arrow-head right"></span>
+                    </div>
+                </div>
+
+                <div class="arch-cluster arch-cluster-deploy">
+                    <span class="arch-cluster-label">Deployment</span>
+                    <div class="arch-deploy">
+                        <div class="arch-node arch-node-primary arch-node-stacked">
+                            <span class="arch-node-name">API</span>
+                            <span class="arch-node-tag">Spring Boot</span>
+                        </div>
+                        <svg class="arch-branch" viewBox="0 0 60 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0 110 L30 110 L30 30 L60 30" stroke="currentColor" stroke-width="1.5" fill="none" />
+                            <path d="M30 110 L60 110" stroke="currentColor" stroke-width="1.5" fill="none" />
+                            <path d="M30 110 L30 190 L60 190" stroke="currentColor" stroke-width="1.5" fill="none" />
+                        </svg>
+                        <div class="arch-deploy-services">
+                            <div class="arch-node">Database</div>
+                            <div class="arch-node">File Storage</div>
+                            <div class="arch-node">Auth</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <aside class="notes">
+                Druhá iterácia architektonického pohľadu — API node teraz vie, že beží na Spring Boot frameworku.
+                Zvyšok zostáva abstraktný — databázu, úložisko súborov a autentifikačnú službu budeme riešiť ako ďalšie samostatné rozhodnutia.
+            </aside>
+        </section>
+
+        <!-- ===========================================================
+             ARCHITECTURE PATTERN SELECTION (sekcia 2.2 z práce)
+             =========================================================== -->
+
+        <!-- Snímka 19: Výber architektonického vzoru — úvod -->
+        <section style="--step: 0.2s;">
+            <h2>Výber architektonického vzoru</h2>
+            <p class="lead">Ako bude organizovaný kód v API službe?</p>
+            <h4 class="auto-stage" style="--i:0">Štyri kandidáti</h4>
+            <div class="candidates">
+                <div class="candidate auto-stage" style="--i:1"><span class="candidate-name">Vrstvená</span><span class="candidate-desc">MVC layers</span></div>
+                <div class="candidate auto-stage" style="--i:2"><span class="candidate-name">Hexagonálna</span><span class="candidate-desc">ports &amp; adapters</span></div>
+                <div class="candidate auto-stage" style="--i:3"><span class="candidate-name">Čistá</span><span class="candidate-desc">clean architecture</span></div>
+                <div class="candidate auto-stage" style="--i:4"><span class="candidate-name">Mikroslužby</span><span class="candidate-desc">distribuované služby</span></div>
+            </div>
+            <h4 class="auto-stage" style="--i:5">Kritériá hodnotenia</h4>
+            <ul class="compact criteria-list">
+                <li class="auto-stage" style="--i:6">Konvencia v Spring Boot ekosystéme</li>
+                <li class="auto-stage" style="--i:7">Primeranosť voči rozsahu (6 entít, 1 vývojár)</li>
+                <li class="auto-stage" style="--i:8">Podpora AI nástrojov</li>
+                <li class="auto-stage" style="--i:9">Infraštruktúrna nenáročnosť</li>
+            </ul>
+            <aside class="notes">
+                Po výbere frameworku sme potrebovali rozhodnúť, ako organizovať samotný kód v API službe. Analyzovali sme štyri architektonické vzory.
+                Kritériom bola konvencia v Spring Boot ekosystéme, primeranosť voči rozsahu šiestich entít vyvíjaných jedným vývojárom, dobrá podpora AI nástrojov a žiadna zbytočná infraštruktúrna réžia.
+            </aside>
+        </section>
+
+        <!-- Snímka 20: Mikroslužby — eliminované -->
+        <section>
+            <div class="choice-row">
+                <h2>Mikroslužby</h2>
+                <span class="choice-badge choice-eliminated">eliminované</span>
+            </div>
+            <p class="caption">Distribuované služby — každá nezávisle nasaditeľná, s vlastnou DB a vlastným tímom.</p>
+            <div class="arch-pattern-grid">
+<pre class="arch-tree">ucm-connect/
+├── user-service/
+│   ├── src/
+│   ├── Dockerfile
+│   └── pom.xml
+├── post-service/
+│   ├── src/
+│   ├── Dockerfile
+│   └── pom.xml
+├── comment-service/
+├── file-service/
+├── like-service/
+├── subject-service/
+├── api-gateway/
+└── service-discovery/</pre>
+                <div class="fragment fade-in">
+                    <h4>Kedy sú vhodné</h4>
+                    <ul class="compact">
+                        <li>Veľké tímy s <strong>nezávislým nasadzovaním</strong></li>
+                        <li>Heterogénne škálovanie služieb</li>
+                        <li>Polyglot persistence</li>
+                    </ul>
+                    <h4 class="fragment fade-in">Prečo nie pre nás</h4>
+                    <ul class="compact fragment fade-in">
+                        <li><strong>6 entít</strong> = overhead prevýši prínos</li>
+                        <li>Service discovery · API gateway · distribuované transakcie</li>
+                        <li>1 vývojár nepotrebuje team boundaries</li>
+                    </ul>
+                </div>
+            </div>
+            <aside class="notes">
+                Mikroslužby — rozdelenie šiestich entít do samostatných služieb by znamenalo zásadný overhead. Service discovery, API gateway, distribuované transakcie. Richardson v Microservices Patterns priamo upozorňuje, že prínos majú až pri viacerých tímoch s nezávislým nasadzovaním. Pre 1 vývojára a 6 entít zbytočná komplexnosť.
+            </aside>
+        </section>
+
+        <!-- Snímka 21: Čistá architektúra — eliminované -->
+        <section>
+            <div class="choice-row">
+                <h2>Čistá architektúra</h2>
+                <span class="choice-badge choice-eliminated">eliminované</span>
+            </div>
+            <p class="caption">Koncentrické vrstvy s prísnou závislosťou dovnútra (Robert C. Martin) — doména v jadre, infraštruktúra okolo.</p>
+            <div class="arch-pattern-grid">
+<pre class="arch-tree">src/
+├── domain/
+│   ├── entities/Post.java
+│   └── interfaces/PostRepo.java
+├── application/
+│   ├── usecases/CreatePost.java
+│   ├── usecases/GetPost.java
+│   └── dto/PostDto.java
+├── infrastructure/
+│   ├── persistence/PostJpaRepo.java
+│   └── mappers/PostMapper.java
+└── presentation/
+    └── controllers/PostController.java</pre>
+                <div class="fragment fade-in">
+                    <h4>Kedy je vhodná</h4>
+                    <ul class="compact">
+                        <li>Veľké podnikové systémy</li>
+                        <li><strong>Striktná separácia</strong> domény od infrastructure</li>
+                        <li>Long-lived projekty s rotujúcim tímom</li>
+                    </ul>
+                    <h4 class="fragment fade-in">Prečo nie pre nás</h4>
+                    <ul class="compact fragment fade-in">
+                        <li>Pre každú entitu <strong>doménový objekt + DB objekt + DTO + mapper</strong></li>
+                        <li>Boilerplate prevýši samotnú biznis logiku</li>
+                        <li>Pre 6 entít nadbytočná abstrakcia</li>
+                    </ul>
+                </div>
+            </div>
+            <aside class="notes">
+                Čistá architektúra organizuje kód do koncentrických vrstiev s prísnou závislosťou dovnútra. Pre každú entitu by sme museli vytvoriť doménový objekt, databázový objekt, DTO a mapovací kód medzi nimi. Skutočná biznis logika by tvorila zlomok celkového kódu. Vhodná pre veľké podnikové systémy, ale pre 6 entít je to nadbytočná abstrakcia.
+            </aside>
+        </section>
+
+        <!-- Snímka 22: Hexagonálna architektúra — eliminované -->
+        <section>
+            <div class="choice-row">
+                <h2>Hexagonálna architektúra</h2>
+                <span class="choice-badge choice-eliminated">eliminované</span>
+            </div>
+            <p class="caption">Doménové jadro oddelené od infraštruktúry cez <strong>ports &amp; adapters</strong> — výmena DB alebo frameworku bez zmeny domény.</p>
+            <div class="arch-pattern-grid">
+<pre class="arch-tree">src/
+├── domain/
+│   ├── model/Post.java
+│   └── ports/
+│       ├── PostInbound.java
+│       └── PostOutbound.java
+├── application/
+│   └── PostService.java
+└── adapters/
+    ├── inbound/
+    │   └── PostRestController.java
+    └── outbound/
+        └── PostJpaAdapter.java</pre>
+                <div class="fragment fade-in">
+                    <h4>Kedy je vhodná</h4>
+                    <ul class="compact">
+                        <li><strong>Reálny predpoklad výmeny DB</strong> alebo frameworku</li>
+                        <li>Doménovo-orientovaný dizajn (DDD)</li>
+                        <li>Testovanie domény nezávisle od infraštruktúry</li>
+                    </ul>
+                    <h4 class="fragment fade-in">Prečo nie pre nás</h4>
+                    <ul class="compact fragment fade-in">
+                        <li>Spring Boot + PostgreSQL máme <strong>pevne stanovené</strong></li>
+                        <li>Dodatočná vrstva rozhraní = réžia bez prínosu</li>
+                        <li>Pre 6 entít zbytočná komplexnosť</li>
+                    </ul>
+                </div>
+            </div>
+            <aside class="notes">
+                Hexagonálna architektúra oddeľuje doménové jadro od infraštruktúry cez porty a adaptéry. Hlavná výhoda — nezávislosť doménového jadra od konkrétnej technológie — je prínosná pri reálnom predpoklade výmeny databázy alebo frameworku. V našom projekte je Spring Boot a PostgreSQL definitívne rozhodnutie, takže dodatočná vrstva rozhraní by zvýšila komplexnosť bez praktického prínosu.
+            </aside>
+        </section>
+
+        <!-- Snímka 21: Vrstvená architektúra (MVC) — zvolené -->
+        <section>
+            <div class="choice-row">
+                <h2>Vrstvená architektúra</h2>
+                <span class="choice-badge choice-chosen">zvolené</span>
+            </div>
+            <p class="caption">Štandardný vzor v Spring Boot ekosystéme — <strong>Controller → Service → Repository</strong>. Jednoduchá štruktúra, žiadny boilerplate.</p>
+            <div class="mvc-layout">
+                <pre class="mvc-code"><code class="language-java" data-trim>@RestController                       // prezentačná
+public class PostController {
+    private final PostService service;
+
+    @GetMapping("/{id}")
+    public PostDto get(@PathVariable UUID id) {
+        return service.findById(id);
+    }
+}
+
+@Service                              // biznis logika
+public class PostService {
+    private final PostRepository repo;
+    // ...
+}
+
+public interface PostRepository       // dátová
+    extends JpaRepository&lt;Post, UUID&gt; { }</code></pre>
+<pre class="elim-tree mvc-tree">src/
+├── controller/
+│   └── PostController.java
+├── service/
+│   └── PostService.java
+├── repository/
+│   └── PostRepository.java
+├── entity/
+│   └── Post.java
+└── dto/
+    └── PostDto.java</pre>
+            </div>
+            <aside class="notes">
+                Zvolili sme vrstvenú architektúru — tri horizontálne vrstvy.
+                Prezentačná vrstva s anotáciou @RestController prijíma HTTP požiadavky a vracia odpovede. Servisná vrstva s @Service obsahuje biznis logiku. Dátová vrstva cez JpaRepository komunikuje s databázou.
+                Každá vrstva volá iba vrstvu pod sebou — jednosmerný tok závislostí, jasná separácia zodpovedností. Toto je štandard v Spring Boot ekosystéme, takže nájdené tutoriály a komunitné riešenia priamo zapadnú do našej štruktúry.
+                Architektúra nemá byť komplexnejšia ako samotná štruktúra kódu, ktorý zastrešuje.
+            </aside>
+        </section>
+
+        <!-- Snímka 22: Výber databázového systému — úvod -->
+        <section>
+            <h2>Výber databázového systému</h2>
+            <p class="lead">Akú databázu použijeme na ukladanie príspevkov, komentárov, používateľov?</p>
+            <h4 class="fragment fade-in">7 kandidátov v 2 kategóriách</h4>
+            <div class="lang-grid db-grid">
+                <div class="lang-col fragment fade-up">
+                    <span class="lang-name">NoSQL</span>
+                    <span>MongoDB · Redis · Cassandra</span>
+                </div>
+                <div class="lang-col fragment fade-up">
+                    <span class="lang-name">Relačné (SQL)</span>
+                    <span>PostgreSQL · MySQL · MariaDB · MS SQL Server</span>
+                </div>
+            </div>
+            <h4 class="fragment fade-in">Kritériá hodnotenia</h4>
+            <ul class="compact criteria-list">
+                <li class="fragment fade-in">ACID konzistencia pri súbežných operáciách</li>
+                <li class="fragment fade-in">Podpora pokročilých dátových typov</li>
+                <li class="fragment fade-in">Open-source licencia</li>
+                <li class="fragment fade-in">Aktívna komunita + materiály</li>
+                <li class="fragment fade-in">Rast a rozšírenosť ekosystému</li>
+            </ul>
+            <aside class="notes">
+                Tretia voľba — kde ukladať dáta. Analyzovali sme sedem databázových systémov v dvoch hlavných kategóriách: NoSQL a relačné databázy.
+                Pre platformu s prepojenými entitami a transakčnými operáciami sme vyžadovali konzistenciu dát, pokročilé typy ako JSON, otvorenú licenciu a živú komunitu.
+            </aside>
+        </section>
+
+        <!-- Snímka 20: NoSQL — eliminované -->
+        <section>
+            <div class="choice-row">
+                <h2>NoSQL databázy</h2>
+                <span class="choice-badge choice-eliminated">eliminované</span>
+            </div>
+            <p class="caption"><strong>MongoDB · Redis · Cassandra</strong> — flexibilné, škálovateľné, bez fixnej schémy.</p>
+            <div class="two-col">
+                <div>
+                    <pre><code class="language-javascript" data-trim>// MongoDB — žiadne natívne FK kontroly
+db.posts.insertOne({
+  title: "Skúškové otázky",
+  authorId: "user-1234",   // existuje? DB nevynúti
+  subjectId: "subj-9999"   // platí?  DB nevynúti
+});
+
+// Mazanie používateľa:
+db.users.deleteOne({ _id: "user-1234" });
+// → osirelé príspevky s neexistujúcim authorId
+//   integritu musíš riešiť v aplikácii</code></pre>
+                </div>
+                <div class="fragment fade-in">
+                    <h4>Kedy sú vhodné</h4>
+                    <ul class="compact">
+                        <li>Veľké objemy nestrukturovaných dát</li>
+                        <li>Real-time messaging, IoT, analytics</li>
+                        <li>Cache (Redis), distribuované systémy</li>
+                    </ul>
+                    <h4 class="fragment fade-in">Prečo nie pre nás</h4>
+                    <ul class="compact fragment fade-in">
+                        <li>Žiadna natívna podpora <strong>cudzích kľúčov</strong></li>
+                        <li>Náš model má 6 entít s prepojeniami</li>
+                        <li>Integrita by sa musela kontrolovať v kóde</li>
+                    </ul>
+                </div>
+            </div>
+            <aside class="notes">
+                NoSQL databázy ako MongoDB sú výborné pre veľké objemy nestrukturovaných dát, real-time messaging alebo cache. Náš problém je opačný — máme šesť pevne definovaných entít s referenciami medzi sebou.
+                Vidíte na obrazovke ukážku z MongoDB. Pri vkladaní príspevku databáza neoverí, či zadaný authorId alebo subjectId reálne existuje. Pri mazaní používateľa nám vzniknú osirelé príspevky s referenciou na neexistujúceho autora.
+                Pri NoSQL by zodpovednosť za referenčnú integritu prešla na aplikačnú vrstvu — to znamená viac kódu, viac chýb a viac komplexnosti bez akejkoľvek pridanej hodnoty. Eliminované.
+            </aside>
+        </section>
+
+        <!-- Snímka 21: Ostatné relačné — eliminované -->
+        <section>
+            <div class="choice-row">
+                <h2>Ostatné relačné databázy</h2>
+                <span class="choice-badge choice-eliminated">eliminované</span>
+            </div>
+            <p class="caption">Z relačnej kategórie zostali tri kandidáti, každý so svojou prekážkou.</p>
+            <div class="elim-list">
+                <div class="elim-row fragment fade-up">
+                    <div class="elim-row-head">
+                        <h4>MySQL</h4>
+                        <span class="elim-tech">Oracle</span>
+                    </div>
+                    <p class="elim-reason">Obmedzená podpora pokročilých dátových typov a <strong>licenčné nejasnosti</strong> po akvizícii spoločnosťou Oracle.</p>
+                </div>
+                <div class="elim-row fragment fade-up">
+                    <div class="elim-row-head">
+                        <h4>MariaDB</h4>
+                        <span class="elim-tech">Open-source fork</span>
+                    </div>
+                    <p class="elim-reason">Výrazne <strong>menšia komunita</strong> — menej dostupných materiálov, knižníc a komunitných rozšírení.</p>
+                </div>
+                <div class="elim-row fragment fade-up">
+                    <div class="elim-row-head">
+                        <h4>MS SQL Server</h4>
+                        <span class="elim-tech">Microsoft</span>
+                    </div>
+                    <p class="elim-reason"><strong>Licenčné náklady</strong> a primárna orientácia na Windows — v rozpore s plánovanou Linux infraštruktúrou na AWS.</p>
+                </div>
+            </div>
+            <aside class="notes">
+                Aj v relačnej kategórii sme postupne vylúčili tri kandidátov.
+                MySQL má obmedzenejšiu podporu pokročilých dátových typov a po akvizícii Oraclom vznikli licenčné nejasnosti, ktoré pri produkčnom nasadení predstavujú riziko.
+                MariaDB je open-source fork MySQL s otvorenejším vývojom, ale jeho komunita je výrazne menšia, čo znamená menej dostupných materiálov a komunitných rozšírení.
+                MS SQL Server je výborný enterprise systém, ale má licenčné náklady a je primárne orientovaný na Windows ekosystém, zatiaľ čo naša infraštruktúra beží na Linuxe v AWS.
+                Zostali jediný kandidát — PostgreSQL.
+            </aside>
+        </section>
+
+        <!-- Snímka 22: PostgreSQL — zvolené -->
+        <section>
+            <div class="choice-row">
+                <h2>PostgreSQL</h2>
+                <span class="choice-badge choice-chosen">zvolené</span>
+            </div>
+            <p class="caption">Najrýchlejšie rastúca open-source relačná databáza (DB-Engines). V projekte od roku 1986.</p>
+            <div class="two-col">
+                <div>
+                    <pre><code class="language-sql" data-trim>-- Natívne FK + advanced types (JSONB)
+CREATE TABLE posts (
+  id         UUID PRIMARY KEY,
+  title      TEXT NOT NULL,
+  author_id  UUID NOT NULL
+             REFERENCES users(id)
+             ON DELETE CASCADE,
+  metadata   JSONB
+);
+
+INSERT INTO posts (..., author_id, ...)
+VALUES (..., 'neexistujuci', ...);
+-- ERROR: violates foreign key constraint</code></pre>
+                </div>
+                <div class="fragment fade-in">
+                    <h4>Prečo zvolené</h4>
+                    <ul class="compact">
+                        <li><strong>ACID</strong> + natívne cudzie kľúče</li>
+                        <li><strong>JSONB</strong> pre flexibilné dátové typy</li>
+                        <li>Open-source, žiadne licenčné riziká</li>
+                        <li>Najväčšia rastúca komunita open-source DB</li>
+                        <li>Spring Data JPA má prvotriednu podporu</li>
+                        <li>Spravovaná verzia dostupná cez AWS RDS</li>
+                    </ul>
+                </div>
+            </div>
+            <aside class="notes">
+                Toto je PostgreSQL. Príklad ukazuje vytvorenie tabuľky s natívnym cudzím kľúčom na používateľa — databáza sama vynucuje, že author_id musí existovať. Pri pokuse vložiť neexistujúce ID dostaneme chybu už na úrovni databázy, nie až v aplikačnej logike.
+                PostgreSQL má pokročilé typy ako JSONB, ktoré kombinujú výhody NoSQL flexibility s relačnou konzistenciou. Je plne open-source, bez licenčných obmedzení.
+                Podľa rebríčka DB-Engines je PostgreSQL aktuálne najrýchlejšie rastúca databáza, čo znamená rastúce množstvo materiálov, knižníc a podpory. Projekt sa vyvíja od roku 1986, takže dlhodobá stabilita je garantovaná.
+                A v neposlednom rade — Spring Data JPA má pre PostgreSQL prvotriednu podporu a AWS RDS poskytuje spravovanú PostgreSQL inštanciu s automatickými zálohami.
+            </aside>
+        </section>
+
+        <!-- Snímka 23: Architektúra systému (Database → PostgreSQL) -->
+        <section>
+            <h2>Architektúra systému <span class="muted">(po výbere)</span></h2>
+            <div class="arch-diagram fragment fade-in">
+                <div class="arch-cluster">
+                    <span class="arch-cluster-label">Vercel</span>
+                    <div class="arch-node arch-node-primary">Vue</div>
+                </div>
+
+                <div class="arch-bridge">
+                    <span class="arch-bridge-label arch-bridge-label-strong">REST API</span>
+                    <div class="arch-bridge-arrow">
+                        <span class="arch-arrow-head left"></span>
+                        <span class="arch-arrow-line"></span>
+                        <span class="arch-arrow-head right"></span>
+                    </div>
+                </div>
+
+                <div class="arch-cluster arch-cluster-deploy">
+                    <span class="arch-cluster-label">Deployment</span>
+                    <div class="arch-deploy">
+                        <div class="arch-node arch-node-primary arch-node-stacked">
+                            <span class="arch-node-name">API</span>
+                            <span class="arch-node-tag">Spring Boot</span>
+                        </div>
+                        <svg class="arch-branch" viewBox="0 0 60 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0 110 L30 110 L30 30 L60 30" stroke="currentColor" stroke-width="1.5" fill="none" />
+                            <path d="M30 110 L60 110" stroke="currentColor" stroke-width="1.5" fill="none" />
+                            <path d="M30 110 L30 190 L60 190" stroke="currentColor" stroke-width="1.5" fill="none" />
+                        </svg>
+                        <div class="arch-deploy-services">
+                            <div class="arch-node arch-node-stacked arch-node-primary">
+                                <span class="arch-node-name">Database</span>
+                                <span class="arch-node-tag">PostgreSQL</span>
+                            </div>
+                            <div class="arch-node">File Storage</div>
+                            <div class="arch-node">Auth</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <aside class="notes">
+                Tretia iterácia architektúry — Database node je teraz konkretizovaný na PostgreSQL.
+                Zostávajú dve abstraktné komponenty — File Storage a Auth — ktoré budeme riešiť ďalej.
+            </aside>
+        </section>
+
+        <!-- Snímka 24: Výber úložiska súborov — úvod -->
+        <section>
+            <h2>Výber úložiska súborov</h2>
+            <p class="lead">Kde ukladať PDF, obrázky a archívy (študijné materiály, max 50 MB / súbor)?</p>
+            <h4 class="fragment fade-in">5 kandidátov</h4>
+            <div class="candidates">
+                <div class="candidate fragment fade-up"><span class="candidate-name">Lokálny FS</span><span class="candidate-desc">disk servera</span></div>
+                <div class="candidate fragment fade-up"><span class="candidate-name">MinIO</span><span class="candidate-desc">self-hosted S3</span></div>
+                <div class="candidate fragment fade-up"><span class="candidate-name">Google Cloud</span><span class="candidate-desc">GCS</span></div>
+                <div class="candidate fragment fade-up"><span class="candidate-name">Azure Blob</span><span class="candidate-desc">Microsoft</span></div>
+                <div class="candidate fragment fade-up"><span class="candidate-name">Amazon S3</span><span class="candidate-desc">AWS</span></div>
+            </div>
+            <h4 class="fragment fade-in">Kritériá hodnotenia</h4>
+            <ul class="compact criteria-list">
+                <li class="fragment fade-in"><strong>Predpodpísané URL</strong> (priame stiahnutie z úložiska)</li>
+                <li class="fragment fade-in">Automatické škálovanie kapacity</li>
+                <li class="fragment fade-in">Java SDK + Spring Boot modul</li>
+                <li class="fragment fade-in">Architektonická kohézia s AWS</li>
+            </ul>
+            <aside class="notes">
+                Štvrtá voľba — úložisko pre študijné materiály. Platforma podporuje PDF, obrázky a ZIP archívy s maximom 50 MB na súbor.
+                Analyzovali sme päť prístupov. Kľúčové kritérium je podpora predpodpísaných URL — to znamená, že klient si stiahne súbor priamo z úložiska, bez toho aby binárne dáta zaťažovali náš API server.
+            </aside>
+        </section>
+
+        <!-- Snímka 25: Eliminovaní kandidáti — vlastné + multi-cloud -->
+        <section>
+            <div class="choice-row">
+                <h2>Eliminované možnosti</h2>
+                <span class="choice-badge choice-eliminated">eliminované</span>
+            </div>
+            <p class="caption">Štyri kandidáti spadli z dvoch dôvodov — vlastná infraštruktúra alebo miešanie cloudov.</p>
+            <div class="elim-list">
+                <div class="elim-row fragment fade-up">
+                    <div class="elim-row-head">
+                        <h4>Lokálny FS</h4>
+                        <span class="elim-tech">disk servera</span>
+                    </div>
+                    <p class="elim-reason"><strong>Žiadne predpodpísané URL</strong> — každé stiahnutie cez API. Fixná kapacita, žiadna redundancia, strata súborov pri zlyhaní inštancie.</p>
+                </div>
+                <div class="elim-row fragment fade-up">
+                    <div class="elim-row-head">
+                        <h4>MinIO</h4>
+                        <span class="elim-tech">self-hosted S3</span>
+                    </div>
+                    <p class="elim-reason">S3-kompatibilné API, ale <strong>vlastná infraštruktúra</strong> — konfigurácia redundancie, zálohovanie, priebežné bezpečnostné aktualizácie.</p>
+                </div>
+                <div class="elim-row fragment fade-up">
+                    <div class="elim-row-head">
+                        <h4>Google Cloud Storage · Azure Blob</h4>
+                        <span class="elim-tech">multi-cloud</span>
+                    </div>
+                    <p class="elim-reason">Technicky kvalitné, ale chceme držať infraštruktúru u <strong>jedného poskytovateľa</strong>. Kombinovanie cloudov = dva systémy prístupov, zvýšená komplexnosť.</p>
+                </div>
+            </div>
+            <aside class="notes">
+                Štyroch kandidátov sme vylúčili v dvoch skupinách.
+                Lokálny súborový systém je síce najjednoduchší, ale nepodporuje predpodpísané URL — každé stiahnutie by muselo prechádzať cez API a spotrebovávať pamäť aj šírku pásma. Kapacita je obmedzená diskom a pri zlyhaní inštancie strácame všetky súbory.
+                MinIO je open-source riešenie kompatibilné so S3, ale znamená vlastnú serverovú infraštruktúru — konfiguráciu, zálohovanie, bezpečnostné aktualizácie. Rovnaký dôvod, prečo sme vylúčili Keycloak pri autentifikácii.
+                Google Cloud Storage a Azure Blob sú technicky kvalitné alternatívy, ale zvyšok projektu už beží na AWS. Miešanie cloudov by znamenalo dva systémy prístupov, dvojnásobnú konfiguráciu a zvýšenú komplexnosť bez akéhokoľvek prínosu.
+            </aside>
+        </section>
+
+        <!-- Snímka 26: Amazon S3 — zvolené -->
+        <section>
+            <div class="choice-row">
+                <h2>Amazon S3</h2>
+                <span class="choice-badge choice-chosen">zvolené</span>
+            </div>
+            <p class="caption">Objektové úložisko od AWS s natívnou podporou predpodpísaných URL.</p>
+            <div class="two-col">
+                <div>
+                    <pre><code class="language-java" data-trim>// Predpodpísaná URL — klient stiahne priamo zo S3
+public String generateDownloadUrl(String key) {
+    var req = PresignedGetObjectRequest.builder()
+        .bucket("ucm-connect")
+        .key(key)
+        .signatureDuration(Duration.ofHours(1))
+        .build();
+
+    return presigner.presignGetObject(req)
+        .url()
+        .toString();
+}</code></pre>
+                </div>
+                <div class="fragment fade-in">
+                    <h4>Prečo zvolené</h4>
+                    <ul class="compact">
+                        <li><strong>Predpodpísané URL</strong> — priame sťahovanie zo S3</li>
+                        <li>Automatické škálovanie bez horného limitu</li>
+                        <li><strong>Spring Cloud AWS</strong> modul s S3 podporou</li>
+                        <li>Jednotná správa cez <strong>IAM</strong> (s Cognito)</li>
+                        <li>Bezplatná vrstva 5 GB pre rozbeh</li>
+                    </ul>
+                </div>
+            </div>
+            <aside class="notes">
+                Zvolili sme Amazon S3. Ukážka kódu demonštruje kľúčovú funkciu — generovanie predpodpísanej URL s platnosťou jednej hodiny. Klient dostane od API len túto URL a binárne dáta sťahuje priamo zo S3, takže náš server nemusí prenášať megabajty súborov.
+                S3 sa škáluje automaticky bez horného limitu — z 5 GB v bezplatnej vrstve môže rásť na petabajty bez akejkoľvek migrácie.
+                Spring Cloud AWS poskytuje natívny modul pre S3, takže integrácia je triviálna. A keďže celý zvyšok stack-u beží na AWS, prístupy spravujeme jedným IAM systémom — jedna politika pokrýva S3 aj Cognito.
+            </aside>
+        </section>
+
+        <!-- Snímka 27: Architektúra systému (File Storage → Amazon S3) -->
+        <section>
+            <h2>Architektúra systému <span class="muted">(po výbere)</span></h2>
+            <div class="arch-diagram fragment fade-in">
+                <div class="arch-cluster">
+                    <span class="arch-cluster-label">Vercel</span>
+                    <div class="arch-node arch-node-primary">Vue</div>
+                </div>
+
+                <div class="arch-bridge">
+                    <span class="arch-bridge-label arch-bridge-label-strong">REST API</span>
+                    <div class="arch-bridge-arrow">
+                        <span class="arch-arrow-head left"></span>
+                        <span class="arch-arrow-line"></span>
+                        <span class="arch-arrow-head right"></span>
+                    </div>
+                </div>
+
+                <div class="arch-cluster arch-cluster-deploy">
+                    <span class="arch-cluster-label">Deployment</span>
+                    <div class="arch-deploy">
+                        <div class="arch-node arch-node-primary arch-node-stacked">
+                            <span class="arch-node-name">API</span>
+                            <span class="arch-node-tag">Spring Boot</span>
+                        </div>
+                        <svg class="arch-branch" viewBox="0 0 60 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0 110 L30 110 L30 30 L60 30" stroke="currentColor" stroke-width="1.5" fill="none" />
+                            <path d="M30 110 L60 110" stroke="currentColor" stroke-width="1.5" fill="none" />
+                            <path d="M30 110 L30 190 L60 190" stroke="currentColor" stroke-width="1.5" fill="none" />
+                        </svg>
+                        <div class="arch-deploy-services">
+                            <div class="arch-node arch-node-stacked arch-node-primary">
+                                <span class="arch-node-name">Database</span>
+                                <span class="arch-node-tag">PostgreSQL</span>
+                            </div>
+                            <div class="arch-node arch-node-stacked arch-node-primary">
+                                <span class="arch-node-name">File Storage</span>
+                                <span class="arch-node-tag">Amazon S3</span>
+                            </div>
+                            <div class="arch-node">Auth</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <aside class="notes">
+                Štvrtá iterácia — File Storage je teraz Amazon S3.
+                Zostali jediný abstraktný komponent — Auth — ktorý vyriešime posledný.
+            </aside>
+        </section>
+
+        <!-- ===========================================================
+             AUTH SECTION
+             =========================================================== -->
+
+        <!-- Snímka 28: Výber autentifikácie — úvod -->
+        <section>
+            <h2>Výber autentifikácie</h2>
+            <p class="lead">Ako spravovať registráciu, prihlasovanie a tokeny? Heslá patria medzi najcitlivejšie dáta.</p>
+            <h4 class="fragment fade-in">4 kandidáti</h4>
+            <div class="candidates">
+                <div class="candidate fragment fade-up"><span class="candidate-name">Vlastné JWT</span><span class="candidate-desc">in-house</span></div>
+                <div class="candidate fragment fade-up"><span class="candidate-name">Keycloak</span><span class="candidate-desc">open-source</span></div>
+                <div class="candidate fragment fade-up"><span class="candidate-name">Auth0</span><span class="candidate-desc">SaaS (Okta)</span></div>
+                <div class="candidate fragment fade-up"><span class="candidate-name">Amazon Cognito</span><span class="candidate-desc">AWS</span></div>
+            </div>
+            <h4 class="fragment fade-in">Kritériá hodnotenia</h4>
+            <ul class="compact criteria-list">
+                <li class="fragment fade-in"><strong>Delegovanie hesiel</strong> mimo náš kód</li>
+                <li class="fragment fade-in">Podpora OAuth 2.0 + OpenID Connect</li>
+                <li class="fragment fade-in">Spring Security integrácia</li>
+                <li class="fragment fade-in">Minimálna infraštruktúrna záťaž</li>
+                <li class="fragment fade-in">Bezplatná vrstva pre produkčné nasadenie</li>
+            </ul>
+            <aside class="notes">
+                Piata voľba — autentifikácia. Heslá sú najcitlivejší typ dát, ktoré spravuje typický backend. Hashovanie, ochrana proti brute-force útokom, obnova zabudnutého hesla, verifikácia emailu — to všetko sme nechceli mať vo svojej zodpovednosti.
+                Analyzovali sme štyri prístupy: vlastná JWT implementácia, open-source Keycloak, SaaS riešenie Auth0 a spravované AWS Cognito.
+            </aside>
+        </section>
+
+        <!-- Snímka 29: Eliminovaní kandidáti -->
+        <section>
+            <div class="choice-row">
+                <h2>Eliminované možnosti</h2>
+                <span class="choice-badge choice-eliminated">eliminované</span>
+            </div>
+            <div class="elim-list">
+                <div class="elim-row fragment fade-up">
+                    <div class="elim-row-head">
+                        <h4>Vlastné JWT</h4>
+                        <span class="elim-tech">in-house</span>
+                    </div>
+                    <p class="elim-reason"><strong>Celá zodpovednosť na nás</strong> — hashovanie hesiel, ochrana proti brute-force, key rotation, obnova hesla, verifikácia emailu. Bezpečnostné riziko bez prínosu.</p>
+                </div>
+                <div class="elim-row fragment fade-up">
+                    <div class="elim-row-head">
+                        <h4>Keycloak</h4>
+                        <span class="elim-tech">open-source server</span>
+                    </div>
+                    <p class="elim-reason">Funkčne kompletné OIDC riešenie, ale <strong>vlastná infraštruktúra</strong> — samostatná aplikácia + ďalšia DB. Predurčené pre enterprise, nie študentský projekt.</p>
+                </div>
+                <div class="elim-row fragment fade-up">
+                    <div class="elim-row-head">
+                        <h4>Auth0</h4>
+                        <span class="elim-tech">SaaS / Okta</span>
+                    </div>
+                    <p class="elim-reason">Štandard pre SaaS autentifikáciu, ale <strong>B2B pricing</strong> — bezplatná vrstva limituje aktívnych používateľov. Mimo AWS ekosystém.</p>
+                </div>
+            </div>
+            <aside class="notes">
+                Vlastné JWT sme vylúčili hneď na začiatku — preberať si zodpovednosť za hashovanie hesiel a ochranu proti útokom je bezpečnostné riziko, ktoré nemá prínos voči hotovým riešeniam.
+                Keycloak je vyspelý open-source server s plnou podporou OIDC, ale vyžaduje vlastnú aplikáciu, vlastnú databázu a vlastnú údržbu. Analogický dôvod ako pri MinIO — infraštruktúrny overhead.
+                Auth0 je priemyselný štandard pre SaaS, ale cenový model je nastavený na B2B — bezplatná vrstva obmedzuje aktívnych používateľov a pokročilé funkcie. Navyše Auth0 je mimo AWS ekosystém, čo by lámalo unifikovanú správu prístupov.
+            </aside>
+        </section>
+
+        <!-- Snímka 30: Amazon Cognito — zvolené -->
+        <section>
+            <div class="choice-row">
+                <h2>Amazon Cognito</h2>
+                <span class="choice-badge choice-chosen">zvolené</span>
+            </div>
+            <p class="caption">Spravovaná služba pre autentifikáciu od AWS. Heslá nikdy nezíde z Cognita.</p>
+            <div class="two-col">
+                <div>
+                    <pre><code class="language-properties" data-trim># V Spring Boot stačí jeden riadok
+spring.security.oauth2.resourceserver.jwt
+  .issuer-uri=https://cognito-idp.eu-central-1
+    .amazonaws.com/eu-central-1_AbCdEf
+
+# Cognito spravuje:
+# ✓ Hashovanie hesiel (PBKDF2)
+# ✓ Brute-force + rate limiting
+# ✓ Verifikácia emailov
+# ✓ Obnova hesla
+# ✓ JWT vydávanie + JWKS rotácia</code></pre>
+                </div>
+                <div class="fragment fade-in">
+                    <h4>Prečo zvolené</h4>
+                    <ul class="compact">
+                        <li><strong>Nulová zodpovednosť za heslá</strong></li>
+                        <li>Spring Security validuje JWT automaticky cez JWKS</li>
+                        <li>Free tier: <strong>50 000 MAU mesačne</strong></li>
+                        <li>Jednotná správa cez <strong>IAM</strong> (s S3)</li>
+                        <li>Natívna integrácia v AWS ekosystéme</li>
+                    </ul>
+                </div>
+            </div>
+            <aside class="notes">
+                Zvolili sme Amazon Cognito. Z hľadiska kódu je integrácia takmer triviálna — v Spring Boot stačí nakonfigurovať jediný parameter, ktorý ukazuje na JWKS endpoint Cognita. Spring Security potom automaticky validuje každý prichádzajúci token bez toho, aby sme museli písať vlastný kód.
+                Z hľadiska bezpečnosti Cognito spravuje úplne všetko, čo by bolo na nás pri vlastnej implementácii — hashovanie hesiel, ochrana proti brute-force útokom, verifikácia emailov, obnova hesla, JWT vydávanie a rotácia podpisových kľúčov.
+                Bezplatná vrstva pokrýva 50 000 aktívnych používateľov mesačne, čo je rádovo viac, než kedy bude mať jedna katedra. A Cognito sa spravuje rovnakými IAM politikami ako S3 — jednotná správa prístupov pre celý stack.
+            </aside>
+        </section>
+
+        <!-- Snímka 31: Architektúra systému (Auth → Amazon Cognito) -->
+        <section>
+            <h2>Architektúra systému <span class="muted">(po výbere)</span></h2>
+            <div class="arch-diagram fragment fade-in">
+                <div class="arch-cluster">
+                    <span class="arch-cluster-label">Vercel</span>
+                    <div class="arch-node arch-node-primary">Vue</div>
+                </div>
+
+                <div class="arch-bridge">
+                    <span class="arch-bridge-label arch-bridge-label-strong">REST API</span>
+                    <div class="arch-bridge-arrow">
+                        <span class="arch-arrow-head left"></span>
+                        <span class="arch-arrow-line"></span>
+                        <span class="arch-arrow-head right"></span>
+                    </div>
+                </div>
+
+                <div class="arch-cluster arch-cluster-deploy">
+                    <span class="arch-cluster-label">Deployment</span>
+                    <div class="arch-deploy">
+                        <div class="arch-node arch-node-primary arch-node-stacked">
+                            <span class="arch-node-name">API</span>
+                            <span class="arch-node-tag">Spring Boot</span>
+                        </div>
+                        <svg class="arch-branch" viewBox="0 0 60 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0 110 L30 110 L30 30 L60 30" stroke="currentColor" stroke-width="1.5" fill="none" />
+                            <path d="M30 110 L60 110" stroke="currentColor" stroke-width="1.5" fill="none" />
+                            <path d="M30 110 L30 190 L60 190" stroke="currentColor" stroke-width="1.5" fill="none" />
+                        </svg>
+                        <div class="arch-deploy-services">
+                            <div class="arch-node arch-node-stacked arch-node-primary">
+                                <span class="arch-node-name">Database</span>
+                                <span class="arch-node-tag">PostgreSQL</span>
+                            </div>
+                            <div class="arch-node arch-node-stacked arch-node-primary">
+                                <span class="arch-node-name">File Storage</span>
+                                <span class="arch-node-tag">Amazon S3</span>
+                            </div>
+                            <div class="arch-node arch-node-stacked arch-node-primary">
+                                <span class="arch-node-name">Auth</span>
+                                <span class="arch-node-tag">Amazon Cognito</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <aside class="notes">
+                Piata iterácia — všetky komponenty backendu sú teraz konkretizované. Spring Boot, PostgreSQL, Amazon S3 a Amazon Cognito.
+                Zostáva jedno posledné rozhodnutie — kde to celé spustíme.
+            </aside>
+        </section>
+
+        <!-- ===========================================================
+             CLOUD PLATFORM SECTION
+             =========================================================== -->
+
+        <!-- Snímka 32: Výber cloudovej platformy — úvod -->
+        <section>
+            <h2>Výber cloudovej platformy</h2>
+            <p class="lead">Lokálne (vlastný server) alebo cloud? A ak cloud — ktorý poskytovateľ?</p>
+            <h4 class="fragment fade-in">4 možnosti nasadenia</h4>
+            <div class="candidates">
+                <div class="candidate fragment fade-up"><span class="candidate-name">VPS</span><span class="candidate-desc">DigitalOcean / Hetzner</span></div>
+                <div class="candidate fragment fade-up"><span class="candidate-name">Azure</span><span class="candidate-desc">Microsoft</span></div>
+                <div class="candidate fragment fade-up"><span class="candidate-name">GCP</span><span class="candidate-desc">Google</span></div>
+                <div class="candidate fragment fade-up"><span class="candidate-name">AWS</span><span class="candidate-desc">Amazon</span></div>
+            </div>
+            <h4 class="fragment fade-in">Kritériá hodnotenia</h4>
+            <ul class="compact criteria-list">
+                <li class="fragment fade-in">Spravovaná PostgreSQL s dennými zálohami</li>
+                <li class="fragment fade-in">Jednoduché nasadenie Spring Boot aplikácie</li>
+                <li class="fragment fade-in"><strong>Architektonická konzistencia</strong> (Cognito + S3 už zvolené)</li>
+                <li class="fragment fade-in">Bezplatná vrstva pre vývoj a produkciu</li>
+            </ul>
+            <aside class="notes">
+                Posledná voľba — kde celý systém spustíme. Otázka je dvojstupňová: lokálne na vlastnom serveri, alebo cloud? A ak cloud, ktorý poskytovateľ.
+                Analyzovali sme tri veľké cloudové platformy a jednu alternatívu — virtuálny privátny server cez DigitalOcean alebo Hetzner.
+                Dôležité kritérium je architektonická konzistencia — Cognito a S3 sú už súčasťou AWS ekosystému, takže výber cloudu nepriamo ovplyvňujú predchádzajúce rozhodnutia.
+            </aside>
+        </section>
+
+        <!-- Snímka 33: Eliminovaní kandidáti -->
+        <section>
+            <div class="choice-row">
+                <h2>Eliminované možnosti</h2>
+                <span class="choice-badge choice-eliminated">eliminované</span>
+            </div>
+            <p class="caption">VPS znamená sysadmin prácu. Azure a GCP rozbíja unifikovaný AWS stack.</p>
+            <div class="elim-list">
+                <div class="elim-row fragment fade-up">
+                    <div class="elim-row-head">
+                        <h4>VPS (lokálne)</h4>
+                        <span class="elim-tech">DigitalOcean · Hetzner</span>
+                    </div>
+                    <p class="elim-reason"><strong>Sysadmin práca</strong> — inštalácia PostgreSQL, zálohy, SSL certifikáty, firewall, bezpečnostné aktualizácie. Žiadna natívna integrácia s Cognito a S3.</p>
+                </div>
+                <div class="elim-row fragment fade-up">
+                    <div class="elim-row-head">
+                        <h4>Microsoft Azure</h4>
+                        <span class="elim-tech">Microsoft</span>
+                    </div>
+                    <p class="elim-reason">Technicky kvalitné, ale Cognito + S3 už nemôžu byť v jednom stack-u. Free tier <strong>obmedzený na 12 mesiacov</strong> s fixným kreditom.</p>
+                </div>
+                <div class="elim-row fragment fade-up">
+                    <div class="elim-row-head">
+                        <h4>Google Cloud</h4>
+                        <span class="elim-tech">Google</span>
+                    </div>
+                    <p class="elim-reason">Rovnaký dôvod ako Azure — Cognito + S3 by sa stratili. <strong>Menší podiel</strong> v podnikových Java aplikáciách.</p>
+                </div>
+            </div>
+            <aside class="notes">
+                VPS znamená kompletnú správu infraštruktúry — inštaláciu PostgreSQL, konfiguráciu záloh, SSL certifikáty cez certbot, firewall, priebežné bezpečnostné aktualizácie. To je systémová administrácia, ktorá presahuje rozsah projektu. Navyše neexistuje natívna integrácia s Cognito a S3 — museli by sme tieto služby riešiť cez API z iného cloudu.
+                Microsoft Azure aj Google Cloud sú technicky vyspelé, ale výber ktorejkoľvek by znamenal, že Cognito a S3 sú v jednom cloude a aplikácia s databázou v druhom. Tým vzniká dvojnásobná správa prístupov a zvýšená latencia pri medzicloudovej komunikácii.
+                Azure má navyše bezplatnú vrstvu obmedzenú na 12 mesiacov. GCP má menší trhový podiel v Java podnikových aplikáciách, čo znamená menej tutoriálov a knižníc.
+            </aside>
+        </section>
+
+        <!-- Snímka 34: AWS — zvolené -->
+        <section>
+            <div class="choice-row">
+                <h2>Amazon Web Services</h2>
+                <span class="choice-badge choice-chosen">zvolené</span>
+            </div>
+            <p class="caption">Jediná možnosť spĺňajúca architektonickú konzistenciu so zvolenou Cognito a S3.</p>
+            <div class="two-col">
+                <div>
+                    <pre><code class="language-yaml" data-trim># Jediná IAM politika pre celý stack
+Statement:
+  - Action: ['s3:GetObject', 's3:PutObject']
+    Resource: 'arn:aws:s3:::ucm-connect/*'
+  - Action: 'cognito-idp:AdminInitiateAuth'
+    Resource: 'arn:aws:cognito-idp:...'
+  - Action: 'rds-db:connect'
+    Resource: 'arn:aws:rds:...'
+
+# Nasadenie cez Elastic Beanstalk:
+# JAR → automatický rollout + health checks</code></pre>
+                </div>
+                <div class="fragment fade-in">
+                    <h4>Prečo zvolené</h4>
+                    <ul class="compact">
+                        <li><strong>RDS</strong> — spravovaná PostgreSQL s dennými zálohami</li>
+                        <li><strong>Elastic Beanstalk</strong> — JAR deployment</li>
+                        <li>Jednotný <strong>IAM</strong> pre celý stack</li>
+                        <li>Free tier: <strong>t2.micro</strong> + RDS + 5 GB S3</li>
+                        <li>Architektonická koherencia (S3, Cognito, RDS)</li>
+                    </ul>
+                </div>
+            </div>
+            <aside class="notes">
+                Zvolili sme AWS — jediné riešenie, ktoré zabezpečuje, že celý stack beží v jednom cloudovom prostredí.
+                Konkrétne služby: Amazon RDS pre spravovanú PostgreSQL inštanciu s dennými zálohami a šifrovaním, AWS Elastic Beanstalk pre nasadenie Spring Boot aplikácie ako kompilovaného JAR súboru, IAM pre jednotnú správu prístupov, S3 a Cognito.
+                Kľúčová výhoda je práve unifikované IAM. Ako vidíte na obrazovke, jedna politika reguluje prístup k S3, Cognito aj RDS — namiesto troch nezávislých systémov.
+                Bezplatná vrstva pokrýva výpočtovú inštanciu t2.micro s 750 hodinami mesačne, RDS db.t3.micro, 5 GB S3 a Cognito pre 50 000 mesačných používateľov — pokrýva celý vývojový cyklus aj počiatočné produkčné nasadenie.
+            </aside>
+        </section>
+
+        <!-- ===========================================================
+             FINAL ARCHITECTURE + EVALUATION SECTION
+             =========================================================== -->
+
+        <!-- Snímka 35: Finálna architektúra systému -->
+        <section>
+            <h2>Architektúra systému <span class="muted">(finálna)</span></h2>
+            <div class="arch-diagram fragment fade-in">
+                <div class="arch-cluster">
+                    <span class="arch-cluster-label">Vercel</span>
+                    <div class="arch-node arch-node-primary">Vue</div>
+                </div>
+
+                <div class="arch-bridge">
+                    <span class="arch-bridge-label arch-bridge-label-strong">REST API</span>
+                    <div class="arch-bridge-arrow">
+                        <span class="arch-arrow-head left"></span>
+                        <span class="arch-arrow-line"></span>
+                        <span class="arch-arrow-head right"></span>
+                    </div>
+                </div>
+
+                <div class="arch-cluster arch-cluster-deploy">
+                    <span class="arch-cluster-label">AWS</span>
+                    <div class="arch-deploy">
+                        <div class="arch-node arch-node-primary arch-node-stacked">
+                            <span class="arch-node-name">API</span>
+                            <span class="arch-node-tag">Spring Boot · Elastic Beanstalk</span>
+                        </div>
+                        <svg class="arch-branch" viewBox="0 0 60 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0 110 L30 110 L30 30 L60 30" stroke="currentColor" stroke-width="1.5" fill="none" />
+                            <path d="M30 110 L60 110" stroke="currentColor" stroke-width="1.5" fill="none" />
+                            <path d="M30 110 L30 190 L60 190" stroke="currentColor" stroke-width="1.5" fill="none" />
+                        </svg>
+                        <div class="arch-deploy-services">
+                            <div class="arch-node arch-node-stacked arch-node-primary">
+                                <span class="arch-node-name">Database</span>
+                                <span class="arch-node-tag">PostgreSQL · RDS</span>
+                            </div>
+                            <div class="arch-node arch-node-stacked arch-node-primary">
+                                <span class="arch-node-name">File Storage</span>
+                                <span class="arch-node-tag">Amazon S3</span>
+                            </div>
+                            <div class="arch-node arch-node-stacked arch-node-primary">
+                                <span class="arch-node-name">Auth</span>
+                                <span class="arch-node-tag">Amazon Cognito</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <aside class="notes">
+                Finálna architektúra. Všetky komponenty sú teraz konkretizované konkrétnymi technológiami a celý backend stack beží v rámci AWS — Elastic Beanstalk pre aplikáciu, RDS pre databázu, S3 pre súbory, Cognito pre autentifikáciu. Jednotná správa cez IAM.
+                Frontend zostáva na Vercel, čo sa nedotklo žiadneho z našich rozhodnutí o backende.
+            </aside>
+        </section>
+
+        <!-- Snímka 36: Testovanie výkonnosti -->
+        <section>
+            <h2>Testovanie výkonnosti</h2>
+            <p class="lead">Záťažový test na produkčnej AWS inštancii pri 10 / 50 / 100 súbežných používateľoch.</p>
+            <ul class="compact">
+                <li class="fragment fade-in">Identifikovaný <strong>N+1 problém</strong> — 41 SQL dopytov pri zobrazení 20 príspevkov</li>
+                <li class="fragment fade-in">Optimalizácia: <code>JOIN FETCH</code> + HikariCP connection pool <code>5 → 10</code></li>
+            </ul>
+            <table class="results fragment fade-up">
+                <thead>
+                    <tr><th>Metrika</th><th>Pred</th><th>Po</th><th>Zmena</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>SQL dopyty (20 príspevkov)</td><td>41</td><td>1</td><td class="hot">−97 %</td></tr>
+                    <tr><td>Latencia pri 50 VU</td><td>2 214 ms</td><td>1 667 ms</td><td class="hot">−25 %</td></tr>
+                    <tr><td>Priepustnosť pri 100 VU</td><td>23,5 req/s</td><td>30,1 req/s</td><td class="hot">+28 %</td></tr>
+                </tbody>
+            </table>
+            <aside class="notes">
+                Po implementácii sme spravili záťažové testovanie priamo na produkčnej AWS inštancii pri troch úrovniach záťaže.
+                Zapnutím diagnostického logovania Hibernate sme identifikovali klasický N+1 problém — pri zobrazení dvadsiatich príspevkov ORM generoval 41 SQL dopytov, pretože pre každý príspevok extra načítaval autora a predmet.
+                Riešením bolo prepísanie repozitárov s explicitným JOIN FETCH a zvýšenie HikariCP connection poolu z 5 na 10. Výsledky: 97 % menej SQL dopytov, 25 % rýchlejšia latencia, 28 % vyššia priepustnosť. Nulová chybovosť pri bežnej prevádzke.
+            </aside>
+        </section>
+
+        <!-- Snímka 37: Záťažový test (live terminal animation) -->
+        <section>
+            <h2>Záťažový test <span class="muted">(live)</span></h2>
+            <p class="caption">Simulácia bombardingu API počas testu — 100 súbežných používateľov, kombinovaný scenár.</p>
+            <div class="terminal">
+                <div class="terminal-header">
+                    <span class="term-dot red"></span>
+                    <span class="term-dot yellow"></span>
+                    <span class="term-dot green"></span>
+                    <span class="term-title">load-test.sh — 100 VUs × 60s</span>
+                </div>
+                <div class="terminal-body">
+                    <div class="terminal-scroll">
+                        <span class="term-line"><span class="term-time">10:23:01.234</span> <span class="term-vu">VU-014</span> <span class="term-get">GET </span>  /api/v1/posts?subjectId=cs101                      <span class="term-200">200</span>  <span class="term-ms">1842 ms</span></span>
+                        <span class="term-line"><span class="term-time">10:23:01.287</span> <span class="term-vu">VU-027</span> <span class="term-get">GET </span>  /api/v1/posts/4f3c-1a2b                            <span class="term-200">200</span>  <span class="term-ms">2105 ms</span></span>
+                        <span class="term-line"><span class="term-time">10:23:01.342</span> <span class="term-vu">VU-003</span> <span class="term-post">POST</span>  /api/v1/comments                                   <span class="term-201">201</span>  <span class="term-ms">1923 ms</span></span>
+                        <span class="term-line"><span class="term-time">10:23:01.401</span> <span class="term-vu">VU-058</span> <span class="term-get">GET </span>  /api/v1/subjects                                   <span class="term-200">200</span>  <span class="term-ms-fast">764 ms</span></span>
+                        <span class="term-line"><span class="term-time">10:23:01.466</span> <span class="term-vu">VU-091</span> <span class="term-get">GET </span>  /api/v1/posts?page=2                               <span class="term-200">200</span>  <span class="term-ms">2287 ms</span></span>
+                        <span class="term-line"><span class="term-time">10:23:01.501</span> <span class="term-vu">VU-072</span> <span class="term-get">GET </span>  /api/v1/posts/a8b1-92c4/comments                   <span class="term-200">200</span>  <span class="term-ms">1654 ms</span></span>
+                        <span class="term-line"><span class="term-time">10:23:01.558</span> <span class="term-vu">VU-045</span> <span class="term-post">POST</span>  /api/v1/likes                                      <span class="term-201">201</span>  <span class="term-ms-fast">412 ms</span></span>
+                        <span class="term-line"><span class="term-time">10:23:01.612</span> <span class="term-vu">VU-019</span> <span class="term-get">GET </span>  /api/v1/posts?subjectId=db201                      <span class="term-200">200</span>  <span class="term-ms">2018 ms</span></span>
+                        <span class="term-line"><span class="term-time">10:23:01.677</span> <span class="term-vu">VU-066</span> <span class="term-get">GET </span>  /api/v1/posts/c2d5-7e93                            <span class="term-200">200</span>  <span class="term-ms">1956 ms</span></span>
+                        <span class="term-line"><span class="term-time">10:23:01.731</span> <span class="term-vu">VU-038</span> <span class="term-post">POST</span>  /api/v1/comments                                   <span class="term-201">201</span>  <span class="term-ms">2241 ms</span></span>
+                        <span class="term-line"><span class="term-time">10:23:01.792</span> <span class="term-vu">VU-083</span> <span class="term-get">GET </span>  /api/v1/posts                                      <span class="term-200">200</span>  <span class="term-ms">1798 ms</span></span>
+                        <span class="term-line"><span class="term-time">10:23:01.844</span> <span class="term-vu">VU-007</span> <span class="term-get">GET </span>  /api/v1/posts/e4f6-1b89/comments                   <span class="term-200">200</span>  <span class="term-ms">2476 ms</span></span>
+                        <span class="term-line"><span class="term-time">10:23:01.901</span> <span class="term-vu">VU-052</span> <span class="term-get">GET </span>  /api/v1/subjects                                   <span class="term-200">200</span>  <span class="term-ms-fast">587 ms</span></span>
+                        <span class="term-line"><span class="term-time">10:23:01.967</span> <span class="term-vu">VU-024</span> <span class="term-get">GET </span>  /api/v1/posts?subjectId=cs101                      <span class="term-200">200</span>  <span class="term-ms-fast">312 ms</span> <span class="term-cache">(cached)</span></span>
+                        <span class="term-line"><span class="term-time">10:23:02.018</span> <span class="term-vu">VU-097</span> <span class="term-post">POST</span>  /api/v1/comments                                   <span class="term-201">201</span>  <span class="term-ms">2103 ms</span></span>
+                        <span class="term-line"><span class="term-time">10:23:02.073</span> <span class="term-vu">VU-061</span> <span class="term-get">GET </span>  /api/v1/posts/9c4a-2f15                            <span class="term-200">200</span>  <span class="term-ms">1845 ms</span></span>
+                        <span class="term-line"><span class="term-time">10:23:02.124</span> <span class="term-vu">VU-033</span> <span class="term-get">GET </span>  /api/v1/posts?page=3                               <span class="term-200">200</span>  <span class="term-ms">1967 ms</span></span>
+                        <span class="term-line"><span class="term-time">10:23:02.189</span> <span class="term-vu">VU-076</span> <span class="term-get">GET </span>  /api/v1/users/me                                   <span class="term-200">200</span>  <span class="term-ms-fast">198 ms</span></span>
+                        <span class="term-line"><span class="term-time">10:23:02.241</span> <span class="term-vu">VU-049</span> <span class="term-post">POST</span>  /api/v1/likes                                      <span class="term-201">201</span>  <span class="term-ms-fast">389 ms</span></span>
+                        <span class="term-line"><span class="term-time">10:23:02.298</span> <span class="term-vu">VU-088</span> <span class="term-get">GET </span>  /api/v1/posts                                      <span class="term-200">200</span>  <span class="term-ms">2156 ms</span></span>
+                        <span class="term-line"><span class="term-time">10:23:02.347</span> <span class="term-vu">VU-012</span> <span class="term-get">GET </span>  /api/v1/posts/d7e2-4f81/comments                   <span class="term-200">200</span>  <span class="term-ms">1734 ms</span></span>
+                        <span class="term-line"><span class="term-time">10:23:02.402</span> <span class="term-vu">VU-055</span> <span class="term-get">GET </span>  /api/v1/posts?subjectId=db201                      <span class="term-200">200</span>  <span class="term-ms-fast">298 ms</span> <span class="term-cache">(cached)</span></span>
+                        <span class="term-line"><span class="term-time">10:23:02.458</span> <span class="term-vu">VU-029</span> <span class="term-post">POST</span>  /api/v1/comments                                   <span class="term-201">201</span>  <span class="term-ms">2087 ms</span></span>
+                        <span class="term-line"><span class="term-time">10:23:02.511</span> <span class="term-vu">VU-094</span> <span class="term-get">GET </span>  /api/v1/posts/b1a8-3d76                            <span class="term-200">200</span>  <span class="term-ms">1923 ms</span></span>
+                        <span class="term-line"><span class="term-time">10:23:02.567</span> <span class="term-vu">VU-041</span> <span class="term-get">GET </span>  /api/v1/posts                                      <span class="term-429">429</span>  <span class="term-ms-fast">  4 ms</span> <span class="term-warn">rate_limited</span></span>
+                        <span class="term-line"><span class="term-time">10:23:02.624</span> <span class="term-vu">VU-068</span> <span class="term-get">GET </span>  /api/v1/posts/f2e7-8c34/comments                   <span class="term-200">200</span>  <span class="term-ms">1856 ms</span></span>
+                        <span class="term-line"><span class="term-time">10:23:02.681</span> <span class="term-vu">VU-022</span> <span class="term-get">GET </span>  /api/v1/subjects                                   <span class="term-200">200</span>  <span class="term-ms-fast">189 ms</span> <span class="term-cache">(cached)</span></span>
+                        <span class="term-line"><span class="term-time">10:23:02.738</span> <span class="term-vu">VU-079</span> <span class="term-post">POST</span>  /api/v1/comments                                   <span class="term-201">201</span>  <span class="term-ms">1991 ms</span></span>
+                        <span class="term-line"><span class="term-time">10:23:02.792</span> <span class="term-vu">VU-016</span> <span class="term-get">GET </span>  /api/v1/posts?page=4                               <span class="term-200">200</span>  <span class="term-ms">2034 ms</span></span>
+                        <span class="term-line"><span class="term-time">10:23:02.851</span> <span class="term-vu">VU-085</span> <span class="term-get">GET </span>  /api/v1/posts/3a5d-2b78                            <span class="term-200">200</span>  <span class="term-ms">1745 ms</span></span>
+                        <span class="term-line"><span class="term-time">10:23:02.907</span> <span class="term-vu">VU-031</span> <span class="term-post">POST</span>  /api/v1/likes                                      <span class="term-201">201</span>  <span class="term-ms-fast">405 ms</span></span>
+                        <span class="term-line"><span class="term-time">10:23:02.961</span> <span class="term-vu">VU-064</span> <span class="term-get">GET </span>  /api/v1/posts/8c1f-4e92/comments                   <span class="term-200">200</span>  <span class="term-ms">2189 ms</span></span>
+                        <span class="term-line"><span class="term-time">10:23:03.017</span> <span class="term-vu">VU-047</span> <span class="term-get">GET </span>  /api/v1/posts                                      <span class="term-200">200</span>  <span class="term-ms">1812 ms</span></span>
+                        <span class="term-line"><span class="term-time">10:23:03.073</span> <span class="term-vu">VU-099</span> <span class="term-get">GET </span>  /api/v1/posts?subjectId=cs101                      <span class="term-200">200</span>  <span class="term-ms-fast">267 ms</span> <span class="term-cache">(cached)</span></span>
+                        <span class="term-line"><span class="term-time">10:23:03.128</span> <span class="term-vu">VU-005</span> <span class="term-post">POST</span>  /api/v1/comments                                   <span class="term-201">201</span>  <span class="term-ms">2256 ms</span></span>
+                    </div>
+                </div>
+            </div>
+            <aside class="notes">
+                Toto je živá ukážka výstupu z našej testovacej Java triedy počas 60-sekundového záťažového testu na produkčnej AWS inštancii.
+                Sto súbežných virtuálnych používateľov bombarduje API kombinovaným scenárom: 80 % čítania (zoznamy príspevkov, detaily, komentáre), 15 % zápisu komentárov a 5 % reakcií.
+                Vidíte logy s časovými značkami, ID virtuálneho používateľa, HTTP metódou, endpointom, status kódom a dobou odozvy. Zelené hodnoty pod 500 ms sú cache-hits z Caffeine vrstvy. Žltý 429 status je rate limiting v akcii.
+                Test celkovo vygeneroval 1 830 requestov, priemerná odozva 2,2 sekundy, priepustnosť 23,5 req/s, žiadne chyby okrem 5 rate-limit blokov.
+            </aside>
+        </section>
+
+        <!-- Snímka 38: Bezpečnostná analýza -->
+        <section>
+            <h2>Bezpečnostná analýza</h2>
+            <p class="lead">Trojúrovňový prístup — každá úroveň pokrýva inú triedu zraniteľností.</p>
+            <div class="two-col">
+                <div class="fragment fade-in">
+                    <h4>3 analytické nástroje</h4>
+                    <ul class="compact">
+                        <li><strong>Claude Code</strong> <code>/security-review</code> — AI sémantická analýza</li>
+                        <li><strong>SpotBugs + Find Security Bugs</strong> — OWASP statická analýza</li>
+                        <li><strong>OWASP Dependency-Check</strong> — známe CVE v knižniciach</li>
+                    </ul>
+                </div>
+                <div class="fragment fade-in">
+                    <h4>Implementované opatrenia</h4>
+                    <ul class="compact">
+                        <li><strong>DENY-BY-DEFAULT</strong> v Spring Security</li>
+                        <li>Rate limiting (per IP)</li>
+                        <li>HTML sanitizácia vstupov</li>
+                        <li>Magic bytes validácia (Apache Tika)</li>
+                        <li>Bezpečnostné HTTP hlavičky (CSP, HSTS, X-Frame-Options)</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="fragment fade-up caption">
+                <strong>12 nálezov</strong> · žiadny kritický · 8 implementačne vyriešených · 2 vedome akceptované.
+            </p>
+            <aside class="notes">
+                Bezpečnosť sme riešili trojúrovňovo. Prvou úrovňou bola AI-asistovaná analýza cez Claude Code — sémanticky pochopí kontext a rozlíši zámernú konfiguráciu od chyby. Druhá úroveň: klasická statická analýza cez SpotBugs s OWASP pravidlami. Tretia: kontrola závislostí cez OWASP Dependency-Check, ktorá hľadá známe CVE v použitých knižniciach.
+                Na implementačnej strane: DENY-BY-DEFAULT princíp v Spring Security znamená, že každý nový endpoint je automaticky chránený, kým ho explicitne neotvoríme. Rate limiting chráni pred brute-force, HTML sanitizácia pred XSS, magic bytes validácia pred podvrhnutím typu súboru pri uploade.
+                Z dvanástich nálezov žiadny nebol kritický. Osem sme vyriešili priamo v kóde, dva sme vedome akceptovali s odôvodnením v práci.
+            </aside>
+        </section>
+
+        <!-- Snímka 38b: Bezpečnostná analýza (live) — 3 nástroje paralelne -->
+        <section>
+            <h2>Bezpečnostná analýza <span class="muted">(live)</span></h2>
+            <p class="caption">Tri analytické nástroje bežia paralelne — každý hľadá inú triedu zraniteľností.</p>
+            <div class="security-grid">
+
+                <!-- ====== Terminal 1: Claude Code /security-review ====== -->
+                <div class="terminal terminal-sm">
+                    <div class="terminal-header">
+                        <span class="term-dot red"></span>
+                        <span class="term-dot yellow"></span>
+                        <span class="term-dot green"></span>
+                        <span class="term-title">claude /security-review</span>
+                    </div>
+                    <div class="terminal-body sec-body">
+                        <div class="sec-commands">
+                            <span class="term-line sec-stage" style="--i:0"><span class="term-prompt">&gt;</span> /security-review</span>
+                            <span class="term-line sec-stage" style="--i:1">&nbsp;</span>
+                            <span class="term-line sec-stage" style="--i:2">I'll analyze the backend.</span>
+                            <span class="term-line sec-stage" style="--i:3">&nbsp;</span>
+                            <span class="term-line sec-stage" style="--i:4"><span class="term-tool">⏺</span> Glob(<span class="term-arg">**/*.java</span>)</span>
+                            <span class="term-line sec-stage" style="--i:5">  <span class="term-result">⎿</span> 124 files</span>
+                            <span class="term-line sec-stage" style="--i:6"><span class="term-tool">⏺</span> Read SecurityConfig.java</span>
+                            <span class="term-line sec-stage" style="--i:7"><span class="term-tool">⏺</span> Read PostController.java</span>
+                            <span class="term-line sec-stage" style="--i:8"><span class="term-tool">⏺</span> Grep(<span class="term-arg">"permitAll"</span>)</span>
+                            <span class="term-line sec-stage" style="--i:9">  <span class="term-result">⎿</span> 47 matches, 12 files</span>
+                            <span class="term-line sec-stage" style="--i:10"><span class="term-tool">⏺</span> Read FileUploadService</span>
+                            <span class="term-line sec-stage" style="--i:11"><span class="term-tool">⏺</span> Read S3StorageService</span>
+                            <span class="term-line sec-stage" style="--i:12"><span class="term-tool">⏺</span> Read CognitoService</span>
+                            <span class="term-line sec-stage" style="--i:13">&nbsp;</span>
+                        </div>
+                        <div class="sec-output sec-stage" style="--i:14">
+                            <div class="sec-output-title"><span class="term-done">✓</span> Found <span class="term-hi">12 findings</span></div>
+                            <span class="term-line"><span class="term-find-high">HIGH</span>  test/* unsecured</span>
+                            <span class="term-line"><span class="term-find-high">HIGH</span>  magic-bytes missing</span>
+                            <span class="term-line"><span class="term-find-high">HIGH</span>  CORS permissive</span>
+                            <span class="term-line"><span class="term-find-high">HIGH</span>  stack trace leak</span>
+                            <span class="term-line"><span class="term-find-high">HIGH</span>  errors verbose</span>
+                            <span class="term-line"><span class="term-find-med">MED </span> bearer extract</span>
+                            <span class="term-line"><span class="term-find-med">MED </span> presigned TTL 1h</span>
+                            <span class="term-line"><span class="term-find-med">MED </span> audit log</span>
+                            <span class="term-line"><span class="term-find-med">MED </span> rate threshold</span>
+                            <span class="term-line"><span class="term-find-med">MED </span> JWT rotation</span>
+                            <span class="term-line"><span class="term-find-low">LOW </span> actuator exposed</span>
+                            <span class="term-line"><span class="term-find-low">LOW </span> H2 console (dev)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ====== Terminal 2: SpotBugs + FindSecBugs ====== -->
+                <div class="terminal terminal-sm">
+                    <div class="terminal-header">
+                        <span class="term-dot red"></span>
+                        <span class="term-dot yellow"></span>
+                        <span class="term-dot green"></span>
+                        <span class="term-title">gradle spotbugsMain</span>
+                    </div>
+                    <div class="terminal-body sec-body">
+                        <div class="sec-commands">
+                            <span class="term-line sec-stage" style="--i:0"><span class="term-prompt">$</span> gradle spotbugsMain</span>
+                            <span class="term-line sec-stage" style="--i:1">&nbsp;</span>
+                            <span class="term-line sec-stage" style="--i:2"><span class="term-info">&gt;</span> Task :compileJava</span>
+                            <span class="term-line sec-stage" style="--i:3"><span class="term-info">&gt;</span> Task :processResources</span>
+                            <span class="term-line sec-stage" style="--i:4"><span class="term-info">&gt;</span> Task :spotbugsMain</span>
+                            <span class="term-line sec-stage" style="--i:5">&nbsp;</span>
+                            <span class="term-line sec-stage" style="--i:6">SpotBugs 4.8.3</span>
+                            <span class="term-line sec-stage" style="--i:7">FindSecBugs 1.13.0</span>
+                            <span class="term-line sec-stage" style="--i:8">Loaded 1 247 detectors</span>
+                            <span class="term-line sec-stage" style="--i:9">&nbsp;</span>
+                            <span class="term-line sec-stage" style="--i:10"><span class="term-info">[SCAN]</span> 487 classes</span>
+                            <span class="term-line sec-stage" style="--i:11"><span class="term-info">[ANALYZE]</span> bytecode</span>
+                            <span class="term-line sec-stage" style="--i:12"><span class="term-info">[REPORT]</span> XML + HTML</span>
+                            <span class="term-line sec-stage" style="--i:13">&nbsp;</span>
+                        </div>
+                        <div class="sec-output sec-stage" style="--i:14">
+                            <div class="sec-output-title">Total: <span class="term-hi">291 bugs</span></div>
+                            <span class="term-line">  <span class="term-find-high">6</span> high · <span class="term-find-med">142</span> med · <span class="term-find-low">143</span> low</span>
+                            <span class="term-line">&nbsp;</span>
+                            <span class="term-line"><span class="term-bug-tag">CRLF_INJECTION_LOGS</span></span>
+                            <span class="term-line"><span class="term-bug-tag">HARDCODED_PASSWORD</span></span>
+                            <span class="term-line"><span class="term-bug-tag">PATH_TRAVERSAL_IN</span></span>
+                            <span class="term-line"><span class="term-bug-tag">WEAK_HASH</span></span>
+                            <span class="term-line"><span class="term-bug-tag">PREDICTABLE_RANDOM</span></span>
+                            <span class="term-line"><span class="term-bug-tag">SQL_INJECTION_JPA</span></span>
+                            <span class="term-line"><span class="term-bug-tag">EI_EXPOSE_REP2</span></span>
+                            <span class="term-line"><span class="term-bug-tag">NP_NULL_PARAM_DEREF</span></span>
+                            <span class="term-line"><span class="term-bug-tag">DM_DEFAULT_ENCODING</span></span>
+                            <span class="term-line"><span class="term-bug-tag">MS_PKGPROTECT</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ====== Terminal 3: OWASP Dependency-Check ====== -->
+                <div class="terminal terminal-sm">
+                    <div class="terminal-header">
+                        <span class="term-dot red"></span>
+                        <span class="term-dot yellow"></span>
+                        <span class="term-dot green"></span>
+                        <span class="term-title">gradle dependencyCheck</span>
+                    </div>
+                    <div class="terminal-body sec-body">
+                        <div class="sec-commands">
+                            <span class="term-line sec-stage" style="--i:0"><span class="term-prompt">$</span> gradle dependencyCheck</span>
+                            <span class="term-line sec-stage" style="--i:1">&nbsp;</span>
+                            <span class="term-line sec-stage" style="--i:2"><span class="term-info">&gt;</span> Task :dependencyCheck</span>
+                            <span class="term-line sec-stage" style="--i:3">&nbsp;</span>
+                            <span class="term-line sec-stage" style="--i:4">OWASP DC 9.0.10</span>
+                            <span class="term-line sec-stage" style="--i:5">&nbsp;</span>
+                            <span class="term-line sec-stage" style="--i:6"><span class="term-info">[NVD]</span> Updating database</span>
+                            <span class="term-line sec-stage" style="--i:7"><span class="term-ok-tag">  ⎿</span> CVE-2024 (87 234)</span>
+                            <span class="term-line sec-stage" style="--i:8"><span class="term-ok-tag">  ⎿</span> CVE-2023 (148 227)</span>
+                            <span class="term-line sec-stage" style="--i:9"><span class="term-info">[NVD]</span> 235 461 entries</span>
+                            <span class="term-line sec-stage" style="--i:10">&nbsp;</span>
+                            <span class="term-line sec-stage" style="--i:11"><span class="term-info">[SCAN]</span> 47 dependencies</span>
+                            <span class="term-line sec-stage" style="--i:12"><span class="term-info">[REPORT]</span> dc.html</span>
+                            <span class="term-line sec-stage" style="--i:13">&nbsp;</span>
+                        </div>
+                        <div class="sec-output sec-stage" style="--i:14">
+                            <div class="sec-output-title">Summary: <span class="term-hi">47 deps</span></div>
+                            <span class="term-line">  <span class="term-find-med">1</span> medium · <span class="term-find-low">0</span> high · <span class="term-ok-tag">0</span> critical</span>
+                            <span class="term-line">&nbsp;</span>
+                            <span class="term-line"><span class="term-vuln-tag">[VULN]</span> postgresql:42.7.3</span>
+                            <span class="term-line">  CVE-2024-1597 (MED)</span>
+                            <span class="term-line">  CVSS <span class="term-hi">5.4</span></span>
+                            <span class="term-line">  Privilege escalation</span>
+                            <span class="term-line">  via search_path</span>
+                            <span class="term-line">&nbsp;</span>
+                            <span class="term-line"><span class="term-ok-tag">[OK]</span> spring-boot · aws-sdk</span>
+                            <span class="term-line"><span class="term-ok-tag">[OK]</span> hibernate · flyway</span>
+                            <span class="term-line"><span class="term-ok-tag">[OK]</span> jackson · tomcat · …</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <aside class="notes">
+                Toto je živá ukážka troch bezpečnostných nástrojov bežiacich paralelne na backend kóde.
+                Vľavo: Claude Code so `/security-review`. Vidíte ako AI postupne volá tools — Glob na vyhľadanie Java súborov, Read na konkrétne controllery, Grep na bezpečnostné pravidlá. Pod tým je finálny výstup analýzy — 12 nálezov v troch úrovniach závažnosti.
+                V strede: SpotBugs s pluginom FindSecBugs. Gradle task spustí 1 247 detektorov nad 487 triedami. Výsledok dole — 291 bug-ov v top kategóriách CRLF injection, hardcoded passwords, path traversal a ďalšie.
+                Vpravo: OWASP Dependency-Check. Aktualizuje NVD databázu 235 tisíc CVE záznamov, potom sken 47 závislostí. Iba jedna stredne závažná zraniteľnosť — privilege escalation v PostgreSQL 42.7.3.
+                Spolu tieto tri nástroje pokrývajú sémantickú, bytecode aj dependency analýzu.
+            </aside>
+        </section>
+
+        <!-- Snímka 39: Škálovateľnosť -->
+        <section>
+            <h2>Škálovateľnosť</h2>
+            <p class="lead">Bezstavová architektúra umožňuje horizontálne škálovanie bez zmeny kódu.</p>
+            <ul class="compact">
+                <li class="fragment fade-in">Celá platforma na <strong>spravovaných AWS službách</strong> (Cognito, S3, RDS)</li>
+                <li class="fragment fade-in"><strong>JWT tokeny</strong> → žiaden session state na servere → každá inštancia funguje samostatne</li>
+                <li class="fragment fade-in">Aktuálny <strong>AWS Free Tier</strong> postačuje pre cieľovú skupinu (stovky študentov)</li>
+                <li class="fragment fade-in">Pri raste: <strong>vertikálne</strong> (väčšia inštancia) alebo <strong>horizontálne</strong> (load balancer + N inštancií)</li>
+            </ul>
+            <p class="fragment fade-up caption">
+                Pri horizontálnom škálovaní: výmena lokálnej <code>Caffeine</code> cache za zdieľaný <code>Redis</code>.
+            </p>
+            <aside class="notes">
+                Pri návrhu sme mysleli na to, že počet študentov sa medzi semestrami môže meniť. Celá platforma stojí na spravovaných cloudových službách AWS — Cognito, S3, RDS — takže o zálohy, certifikáty a aktualizácie sa stará AWS.
+                Kľúčový princíp je bezstavová architektúra: každá HTTP požiadavka obsahuje JWT token, server nepamätá žiadne sessions. To umožňuje horizontálne škálovanie bez akejkoľvek zmeny kódu — pridáme N inštancií za load balancer.
+                Aktuálny Free Tier — t2.micro a RDS db.t3.micro — postačuje pre stovky študentov katedry. Pri raste vieme vertikálne škálovať väčšou inštanciou, alebo horizontálne pridaním ďalších. Jediná zmena kódu by bola výmena lokálnej Caffeine cache za zdieľané Redis, aby všetky inštancie pracovali s rovnakými cachovými dátami.
+            </aside>
+        </section>
+
+        <!-- Snímka 39: Ukážka systému — fullscreen iframe -->
+        <section data-background-iframe="https://www.ucm-connect.sk/login?redirect=/"
+                 data-background-interactive>
+            <aside class="notes">
+                Toto je živá produkčná inštancia platformy. Beží na AWS — Elastic Beanstalk + RDS + S3 + Cognito.
+                Demo flow: registrácia / prihlásenie, prehľad predmetov, vytvorenie príspevku, nahrávanie súboru, komentár.
+                Ovládanie: klikať priamo do stránky; pre ďalšiu snímku použiť pravú šípku na klávesnici.
+            </aside>
+        </section>
+
+        <!-- Snímka 47: Použité nástroje — interaktívny Claude Code explorer -->
+        <section>
+            <h2>Použité nástroje</h2>
+            <p class="caption">
+                <strong>Visual Studio Code</strong> + <strong>Claude Code</strong> · abstraktný agent <code>modern-backend-engineering</code> + sada skills, commands a rules — <strong>znovupoužiteľné naprieč projektmi</strong>.
+            </p>
+
+            <div class="cc-explorer">
+
+                <!-- Left sidebar: file tree -->
+                <aside class="cc-tree">
+                    <div class="cc-tabs">
+                        <span class="cc-tab cc-tab-active">Project</span>
+                        <span class="cc-tab">Global (~/)</span>
+                    </div>
+                    <ul class="cc-tree-list">
+                        <li><span class="cc-file" data-panel="claude-md">CLAUDE.md</span></li>
+                        <li class="cc-folder-open">
+                            <span class="cc-folder-name">.claude/</span>
+                            <ul>
+                                <li><span class="cc-file" data-panel="settings">settings.json</span></li>
+                                <li class="cc-folder-open">
+                                    <span class="cc-folder-name">agents/</span>
+                                    <ul>
+                                        <li><span class="cc-file cc-file-active" data-panel="agent">modern-backend-engineering.md</span></li>
+                                    </ul>
+                                </li>
+                                <li class="cc-folder-open">
+                                    <span class="cc-folder-name">skills/</span>
+                                    <ul>
+                                        <li><span class="cc-file" data-panel="skill">security-review.md</span></li>
+                                    </ul>
+                                </li>
+                                <li class="cc-folder-open">
+                                    <span class="cc-folder-name">commands/</span>
+                                    <ul>
+                                        <li><span class="cc-file" data-panel="cmd-design">design-stack.md</span></li>
+                                        <li><span class="cc-file" data-panel="cmd">load-test.md</span></li>
+                                    </ul>
+                                </li>
+                                <li class="cc-folder-open">
+                                    <span class="cc-folder-name">rules/</span>
+                                    <ul>
+                                        <li><span class="cc-file" data-panel="rule-api">api-design.md</span></li>
+                                        <li><span class="cc-file" data-panel="rule-test">testing.md</span></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </aside>
+
+                <!-- Right content panel -->
+                <div class="cc-content">
+
+                    <!-- AGENT (default active) -->
+                    <div class="cc-panel cc-panel-active" data-panel="agent">
+                        <div class="cc-panel-head">
+                            <h3>modern-backend-engineering.md</h3>
+                            <span class="cc-badge cc-badge-agent">SUBAGENT</span>
+                        </div>
+                        <p class="cc-panel-desc">Architect backendových stackov pomocou systematickej eliminačnej metodiky — abstraktný, jazykovo a cloudovo nezávislý.</p>
+<pre class="cc-code"><code class="language-markdown">---
+name: modern-backend-engineering
+description: Architects backend tech stacks via systematic
+  elimination. Evaluates candidates across framework,
+  architectural pattern, database, API style, authentication,
+  storage and cloud, then produces justified recommendations.
+tools: Read, Write, WebFetch, Grep, Glob
+model: opus
+color: green
+---
+
+You are a backend tech-stack architect.
+
+## Input
+- Project requirements (domain, scale, team size, constraints)
+- Optional: existing infrastructure / preferences
+
+## 7 decisions (in order)
+1. Backend framework         (typed vs dynamic)
+2. Architectural pattern     (layered · hexagonal · clean · microservices)
+3. Database                  (relational vs NoSQL · managed vs self-hosted)
+4. API communication style   (REST · GraphQL · gRPC · SOAP)
+5. Authentication            (managed identity vs in-house)
+6. File storage              (object storage with presigned URLs vs local)
+7. Cloud platform            (single provider vs multi-cloud vs self-hosted)
+
+## Method (per decision)
+1. List 3–5 candidates with their trade-offs
+2. Define project-specific criteria
+3. Eliminate systematically — document "when alternative wins"
+4. Justify the chosen candidate against the criteria
+
+## Output
+Markdown report — one section per decision.
+Suitable for thesis, ADR, or design doc.
+
+## Anti-patterns
+- Premature abstraction (architecture > code complexity)
+- Multi-cloud unless explicitly required
+- Custom credential storage (delegate to managed identity)
+- Mocks at system boundaries in integration tests</code></pre>
+                    </div>
+
+                    <!-- CLAUDE.md -->
+                    <div class="cc-panel" data-panel="claude-md">
+                        <div class="cc-panel-head">
+                            <h3>CLAUDE.md</h3>
+                            <span class="cc-badge">PROJECT CONTEXT</span>
+                        </div>
+                        <p class="cc-panel-desc">Projektový kontext načítaný automaticky pri každej session — abstraktný workflow nezávislý od jazyka.</p>
+<pre class="cc-code"><code class="language-markdown"># Project context
+
+Modern backend project.
+
+## Workflow
+1. /design-stack       — derive stack from requirements
+2. Implementation      — with @modern-backend-engineering
+3. /security-review    — audit before merge
+4. /load-test          — performance testing before release
+
+## Conventions
+- Layered architecture
+- DTO + validation at the HTTP boundary
+- Integration tests on real services (no boundary mocks)
+
+## Default agent
+@modern-backend-engineering — stack design + implementation</code></pre>
+                    </div>
+
+                    <!-- settings.json -->
+                    <div class="cc-panel" data-panel="settings">
+                        <div class="cc-panel-head">
+                            <h3>settings.json</h3>
+                            <span class="cc-badge">PROJECT CONFIG</span>
+                        </div>
+                        <p class="cc-panel-desc">Konfigurácia permissions a default agenta — agnostická voči konkrétnemu build toolu alebo jazyku.</p>
+<pre class="cc-code"><code class="language-json">{
+  "permissions": {
+    "allow": [
+      "Bash(build:*)",
+      "Bash(test:*)",
+      "Bash(deploy:*)",
+      "Read", "Edit", "Grep", "Glob"
+    ]
+  },
+  "agents": {
+    "default": "modern-backend-engineering"
+  },
+  "hooks": {
+    "PostToolUse": [
+      { "matcher": "Edit", "command": "format" }
+    ]
+  }
+}</code></pre>
+                    </div>
+
+                    <!-- security-review skill -->
+                    <div class="cc-panel" data-panel="skill">
+                        <div class="cc-panel-head">
+                            <h3>security-review.md</h3>
+                            <span class="cc-badge cc-badge-skill">SKILL</span>
+                        </div>
+                        <p class="cc-panel-desc">Trojúrovňový bezpečnostný audit — sémantická AI analýza + statická analýza + skenovanie závislostí.</p>
+<pre class="cc-code"><code class="language-markdown">---
+name: security-review
+description: OWASP Top 10 audit (semantic + static + deps)
+---
+
+## Steps
+1. Semantic scan      — context-aware code review
+                        (controllers, security config,
+                        upload handlers, auth flow)
+2. Static analysis    — rule-based code/bytecode scan
+3. Dependency check   — known CVE matches in libraries
+
+## Output
+- HIGH / MEDIUM / LOW severity findings
+- For each: location, evidence, recommendation
+- Final report: addressed vs. consciously accepted</code></pre>
+                    </div>
+
+                    <!-- design-stack command -->
+                    <div class="cc-panel" data-panel="cmd-design">
+                        <div class="cc-panel-head">
+                            <h3>design-stack.md</h3>
+                            <span class="cc-badge cc-badge-cmd">COMMAND</span>
+                        </div>
+                        <p class="cc-panel-desc">Hlavný entry point — popíš projekt a agent vyprodukuje odôvodnený stack pre 7 oblastí.</p>
+<pre class="cc-code"><code class="language-markdown">---
+description: Design optimal backend tech stack via systematic elimination
+---
+
+Runs @modern-backend-engineering agent.
+
+## Input prompt (user fills in)
+- Project domain (e.g. "community platform", "fintech ledger")
+- Expected scale (users, request rate)
+- Team size (single dev / small team / enterprise)
+- Hard constraints (budget, cloud, language, compliance)
+
+## Agent output (markdown ADR)
+For each of the 7 decisions:
+
+  ## N. <Decision name>
+     Candidates: <candidate-1, candidate-2, candidate-3, ...>
+     Criteria:   <project-specific criteria>
+     Eliminated: <candidate> — <reason>
+                 (would have won when: <scenario>)
+     Chosen:     <candidate> — <justification>
+
+## Usage
+$ claude /design-stack
+> Describe project: ...</code></pre>
+                    </div>
+
+                    <!-- load-test command -->
+                    <div class="cc-panel" data-panel="cmd">
+                        <div class="cc-panel-head">
+                            <h3>load-test.md</h3>
+                            <span class="cc-badge cc-badge-cmd">COMMAND</span>
+                        </div>
+                        <p class="cc-panel-desc">Záťažové scenáre s detekciou anti-patternov — agnostické voči konkrétnemu ORM alebo testovaciemu nástroju.</p>
+<pre class="cc-code"><code class="language-markdown">---
+description: Run load test scenarios with bottleneck detection
+---
+
+## Scenarios (low / medium / high load)
+1. Pure read with filter
+2. Random access patterns
+3. Combined traffic (read-heavy with writes)
+
+## Detection
+- Enable query/ORM diagnostic logging
+- Identify anti-patterns (N+1, missing index, lock contention)
+- Capture before/after metrics per endpoint
+
+## Output
+- avg / p95 latency · throughput · error rate
+- Markdown report ready for documentation or ADR</code></pre>
+                    </div>
+
+                    <!-- api-design rule -->
+                    <div class="cc-panel" data-panel="rule-api">
+                        <div class="cc-panel-head">
+                            <h3>api-design.md</h3>
+                            <span class="cc-badge cc-badge-rule">RULE</span>
+                        </div>
+                        <p class="cc-panel-desc">Abstraktné pravidlá pre návrh API — platia pre akýkoľvek HTTP-based backend.</p>
+<pre class="cc-code"><code class="language-markdown"># API design rules
+
+- Resource-based URLs            (/api/v1/<resource>/{id})
+- Standard HTTP verbs            (GET, POST, PUT, PATCH, DELETE)
+- Structured request/response   (JSON · camelCase)
+- Status codes per convention   (2xx · 4xx · 5xx)
+- Stateless authentication      (token in Authorization header)
+- Pagination for collections    (?page=N&size=M)
+- Auto-generated documentation  (OpenAPI / equivalent)
+- DENY-BY-DEFAULT               (explicit public routes only)</code></pre>
+                    </div>
+
+                    <!-- testing rule -->
+                    <div class="cc-panel" data-panel="rule-test">
+                        <div class="cc-panel-head">
+                            <h3>testing.md</h3>
+                            <span class="cc-badge cc-badge-rule">RULE</span>
+                        </div>
+                        <p class="cc-panel-desc">Abstraktné testovacie štandardy — bez väzby na konkrétny framework alebo runner.</p>
+<pre class="cc-code"><code class="language-markdown"># Testing rules
+
+## Unit tests
+- Single assertion focus per test
+- Happy path + edge cases + error states
+- Fast (< 1s per test)
+
+## Integration tests
+- Real services at system boundaries
+- No mocks for our own classes — wire them up for real
+- Cover the full request → response flow
+
+## Load tests
+- Run /load-test before each release
+- Track p95 latency + throughput
+- Fail the build if regression > 10 %</code></pre>
+                    </div>
+
+                </div>
+            </div>
+
+            <aside class="notes">
+                Ako vývojové prostredie sme použili Visual Studio Code a Claude Code.
+                Vytvorili sme si **abstraktný subagent `modern-backend-engineering`** — overall backend engineering agent. Nie je viazaný na konkrétny projekt, znovupoužiteľný naprieč backend projektmi.
+                Vľavo vidíte štruktúru projektu — agent v `agents/`, skill v `skills/`, slash command v `commands/` a code rules v `rules/`. Pravá strana zobrazí obsah súboru po kliknutí.
+                Agent kóduje princípy aj metodiku výberu — vrstvená architektúra, DENY-BY-DEFAULT, bezstavovosť, spravované cloudové služby, OpenAPI. Plus metodika: vymenovať kandidátov, definovať kritériá, systematicky eliminovať.
+                Skill `security-review` automatizuje náš trojúrovňový audit (AI sémantická + SpotBugs + OWASP DC). Command `load-test` reprodukuje záťažové scenáre. Rules `api-design.md` a `testing.md` definujú konvencie kódu.
+            </aside>
+        </section>
+
+        <!-- Snímka 48: Zhodnotenie a záver — všetko v jednej snímke -->
+        <section>
+            <h2>Zhodnotenie a záver</h2>
+            <div class="summary-grid">
+                <div class="summary-col">
+                    <h4>Dosiahnuté výsledky</h4>
+                    <ul class="compact">
+                        <li>PostgreSQL na <strong>AWS RDS</strong></li>
+                        <li>Kompletné <strong>REST API</strong> <span class="muted">(50+ endpointov)</span></li>
+                        <li>Autentifikácia <span class="muted">(Cognito · JWT · DENY-BY-DEFAULT)</span></li>
+                        <li>Súbory <span class="muted">(S3 · presigned URLs · validácia)</span></li>
+                        <li>Automatická OpenAPI / Swagger dokumentácia</li>
+                        <li>Bezpečnostný audit <span class="muted">(statická + AI + závislosti)</span></li>
+                        <li>Záťažové testovanie</li>
+                        <li>Produkčné nasadenie <span class="muted">(Elastic Beanstalk + Docker)</span></li>
+                    </ul>
+                </div>
+                <div class="summary-col">
+                    <h4>Splnené ciele</h4>
+                    <ul class="compact">
+                        <li>Analyzovaný backend ekosystém</li>
+                        <li>Implementovaný backend podľa <strong>best practices</strong></li>
+                        <li>Otestovaná výkonnosť, bezpečnosť a škálovateľnosť</li>
+                        <li>Produkčné nasadenie + integrácia s frontendom</li>
+                    </ul>
+
+                    <h4>Možné rozšírenia</h4>
+                    <ul class="compact">
+                        <li>Granulárnejší RBAC + administrácia</li>
+                        <li>Real-time messaging (WebSockets)</li>
+                        <li>Fulltextové vyhľadávanie (PG · Elasticsearch)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="summary-prinos">
+                <span class="summary-prinos-label">Prínos práce</span>
+                Praktická demonštrácia moderných backendových technológií na reálnom projekte — od architektonického návrhu cez bezpečnostný audit až po produkčné nasadenie.
+            </div>
+            <aside class="notes">
+                Stručný recap toho, čo sme dosiahli. Vľavo dodané komponenty — kompletný REST backend, autentifikácia, file upload, dokumentácia, audit, testy, produkčné nasadenie.
+                Vpravo zhrnutie splnených cieľov + smery, ktorými môže projekt ďalej rásť — RBAC, real-time messaging, fulltextové vyhľadávanie.
+                Dole prínos práce — praktická demonštrácia od návrhu po produkciu, na reálnom projekte ktorý dnes používajú študenti katedry.
+            </aside>
+        </section>
+
+        <!-- Snímka 42: Otázky a pripomienky k práci (anticipovaná otázka) -->
+        <section>
+            <h2>Otázky a pripomienky k práci</h2>
+            <div class="question-block">
+                <span class="question-label">Otázka</span>
+                <p class="question-text">Aké sú hlavné výhody a riziká použitia služby <strong>AWS Cognito</strong> oproti vlastnej správe používateľov?</p>
+            </div>
+            <div class="two-col">
+                <div class="fragment fade-in">
+                    <h4>Výhody</h4>
+                    <ul class="compact">
+                        <li><strong>Delegovaná bezpečnosť</strong> — hashing (PBKDF2), brute-force ochrana, rate limiting</li>
+                        <li>Hotové flow — verifikácia emailov, obnova hesla, MFA</li>
+                        <li><strong>JWT + JWKS</strong> — automatická rotácia podpisových kľúčov</li>
+                        <li>Spring Security integrácia natívna cez OAuth2 Resource Server</li>
+                        <li>Bezplatná vrstva <strong>50 000 MAU</strong> mesačne</li>
+                        <li>Jednotná správa prístupov cez AWS IAM</li>
+                        <li>Compliance a auditovateľnosť AWS</li>
+                    </ul>
+                </div>
+                <div class="fragment fade-in">
+                    <h4>Riziká</h4>
+                    <ul class="compact">
+                        <li><strong>Vendor lock-in</strong> — migrácia mimo AWS vyžaduje náhradu autentifikačnej vrstvy</li>
+                        <li>Limity bezplatnej vrstvy — po prekročení 50 000 MAU vznikajú náklady</li>
+                        <li>Závislosť na dostupnosti AWS Cognita — výpadok = nemožnosť prihlasovania</li>
+                        <li>Customizácia obmedzená — špeciálne flow (vlastné 2FA, biometria) sú náročnejšie</li>
+                        <li>Náklady pri škálovaní môžu rásť skokom po prechode z free tier</li>
+                    </ul>
+                </div>
+            </div>
+            <aside class="notes">
+                Anticipovali sme túto otázku, lebo ide o jedno z najdôležitejších architektonických rozhodnutí v práci.
+
+                Výhody. Tým že sme autentifikáciu delegovali na Cognito, zbavili sme sa kompletnej zodpovednosti za najcitlivejšie dáta v systéme — heslá. Cognito sa stará o ich hashovanie cez PBKDF2, ochranu proti brute-force útokom, rate limiting, verifikáciu emailov, obnovu hesla, voliteľne aj MFA. Vydáva JWT tokeny s automatickou rotáciou podpisových kľúčov cez JWKS endpoint. Integrácia so Spring Security je natívna cez modul oauth2-resource-server. Bezplatná vrstva pokrýva 50 000 mesačne aktívnych používateľov, čo viacnásobne presahuje veľkosť katedry. Najdôležitejšia výhoda je jednotná správa prístupov cez AWS IAM spolu s S3 a RDS — jedna politika reguluje celý stack.
+
+                Riziká. Najvýraznejšie je vendor lock-in. Migrácia mimo AWS by znamenala náhradu celej autentifikačnej vrstvy, čo nie je triviálne. Druhé riziko sú limity free tier — pri prekročení 50 000 MAU mesačne, napríklad pri rozšírení platformy na celú univerzitu, vznikajú náklady, ktoré pri vlastnej implementácii nemáme. Tretie je závislosť na dostupnosti Cognita — pri výpadku služby sa nikto nemôže prihlásiť. Štvrté je obmedzená customizácia — niektoré špeciálne autentifikačné flow ako vlastné biometrické riešenie sa cez Cognito implementujú náročnejšie. A posledné — náklady pri škálovaní môžu rásť skokom po prechode z bezplatnej vrstvy.
+
+                Pre náš aktuálny rozsah projektu výhody jednoznačne prevažujú — nemusíme spravovať heslá, šetríme čas pri integrácii, a aktuálne neexistujú žiadne náklady. Pri rozšírení na celú univerzitu by bolo treba prehodnotiť cenový model.
+            </aside>
+        </section>
+
+        <!-- Snímka 43: Ďakujem za pozornosť -->
+        <section class="thanks-slide">
+            <h1>Ďakujem za pozornosť.</h1>
+            <aside class="notes">
+                Ďakujem za pozornosť a teším sa na vaše otázky.
+            </aside>
+        </section>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/markdown/markdown.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js-mermaid-plugin@2.1.0/plugin/mermaid/mermaid.js"></script>
+<script>
+    // Duplikuj obsah .terminal-scroll pre seamless infinite loop
+    document.querySelectorAll('.terminal-scroll').forEach(el => {
+        el.innerHTML = el.innerHTML + el.innerHTML;
+    });
+
+    // Claude Code explorer — file tree click handler
+    document.querySelectorAll('.cc-file').forEach(fileEl => {
+        fileEl.addEventListener('click', e => {
+            const explorer = fileEl.closest('.cc-explorer');
+            if (!explorer) return;
+            const target = fileEl.dataset.panel;
+            // Toggle file active state
+            explorer.querySelectorAll('.cc-file').forEach(f => f.classList.remove('cc-file-active'));
+            fileEl.classList.add('cc-file-active');
+            // Toggle content panel
+            explorer.querySelectorAll('.cc-panel').forEach(p => p.classList.remove('cc-panel-active'));
+            const panel = explorer.querySelector(`.cc-panel[data-panel="${target}"]`);
+            if (panel) panel.classList.add('cc-panel-active');
+        });
+    });
+
+    Reveal.initialize({
+        hash: true,
+        slideNumber: 'c/t',
+        controls: true,
+        progress: true,
+        center: false,
+        transition: 'slide',
+        backgroundTransition: 'fade',
+        plugins: [RevealNotes, RevealHighlight, RevealMarkdown, RevealMermaid],
+        mermaid: {
+            theme: 'dark',
+            themeVariables: {
+                background: '#1c1c27',
+                primaryColor: '#1c1c27',
+                primaryTextColor: '#e6e6ef',
+                primaryBorderColor: '#4ade80',
+                lineColor: '#4ade80',
+                secondaryColor: '#232333',
+                tertiaryColor: '#16161f',
+                fontFamily: 'JetBrains Mono, monospace',
+                fontSize: '16px'
+            }
+        }
+    });
+
+    /* ============================================================
+       AUTO-REVEAL FRAGMENTS
+       Odstráni .fragment z elementov a animuje ich fade-in
+       s automatickými delays — netreba klikať šípkou na revele.
+       Slides s .auto-stage (slide 2, 3, 7) majú vlastnú CSS animáciu
+       a nemajú .fragment triedu, takže tento hook ich ignoruje.
+       ============================================================ */
+    function autoStageSlide(slide) {
+        if (!slide) return;
+        const fragments = slide.querySelectorAll('.fragment');
+        fragments.forEach((f, i) => {
+            // Odstrániť .fragment aby reveal nepýtal extra klikanie
+            f.classList.remove('fragment');
+            // Vyčistiť ostatné fade-* triedy
+            ['fade-in', 'fade-up', 'fade-down', 'fade-left', 'fade-right',
+             'fade-in-then-semi-out', 'fade-in-then-out', 'semi-fade-out',
+             'visible', 'current-fragment']
+              .forEach(cls => f.classList.remove(cls));
+            // Štartovacia pozícia (skryté)
+            f.style.opacity = '0';
+            f.style.transform = 'translateY(-4px)';
+            f.style.transition = 'opacity 0.45s ease-out, transform 0.45s ease-out';
+            // Force reflow → animácia sa potom spustí
+            void f.offsetHeight;
+            // Reveal s delayom
+            setTimeout(() => {
+                f.style.opacity = '1';
+                f.style.transform = 'translateY(0)';
+            }, 150 + i * 220);
+        });
+    }
+
+    Reveal.on('ready', () => autoStageSlide(Reveal.getCurrentSlide()));
+    Reveal.on('slidechanged', e => autoStageSlide(e.currentSlide));
+</script>
+</body>
+</html>
