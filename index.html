@@ -444,14 +444,14 @@ Accept: application/json
             <h4 class="fragment fade-in">Kritériá hodnotenia</h4>
             <ul class="compact criteria-list">
                 <li class="fragment fade-in">Typová bezpečnosť</li>
-                <li class="fragment fade-in">Cloudová integrácia (AWS)</li>
+                <li class="fragment fade-in"><strong>Cloudová integrácia</strong></li>
                 <li class="fragment fade-in">ORM + migrácie + transakcie</li>
-                <li class="fragment fade-in">Automatická OpenAPI dokumentácia</li>
-                <li class="fragment fade-in">Podpora AI nástrojov pri generovaní kódu</li>
+                <li class="fragment fade-in"><strong>Automatická OpenAPI dokumentácia</strong></li>
+                <li class="fragment fade-in"><strong>Podpora AI nástrojov pri generovaní kódu</strong></li>
                 <li class="fragment fade-in">Predchádzajúce skúsenosti</li>
             </ul>
             <aside class="notes">
-                Analyzovali sme dvanásť frameworkov v šiestich jazykových ekosystémoch. Hodnotili sme ich podľa ôsmich kritérií — najdôležitejšie boli typová bezpečnosť, kvalita ORM, integrácia s AWS a podpora AI nástrojov.
+                Analyzovali sme dvanásť frameworkov v šiestich jazykových ekosystémoch. Hodnotili sme ich podľa ôsmich kritérií — najdôležitejšie boli typová bezpečnosť, kvalita ORM, cloudová integrácia a podpora AI nástrojov.
                 Postupne ich teraz prejdeme v troch fázach eliminácie.
             </aside>
         </section>
@@ -568,7 +568,7 @@ def get_post(post_id: str):
                         <h4>ASP.NET Core</h4>
                         <span class="elim-tech">C# · .NET</span>
                     </div>
-                    <p class="elim-reason">Výborný framework, ale primárne <strong>orientovaný na Azure</strong>. Plánovaná infraštruktúra je AWS — viazanie na Microsoft ekosystém by nedávalo zmysel.</p>
+                    <p class="elim-reason">Výborný framework, ale primárne <strong>orientovaný na Azure</strong>. Viazanie na konkrétny cloud (Microsoft) by predčasne určilo zvyšok stacku.</p>
                 </div>
             </div>
             <aside class="notes">
@@ -609,7 +609,7 @@ public class PostController {
                         <li><strong>Statický typing</strong> (Java) — chyby v kompilácii</li>
                         <li><strong>Spring Security</strong> — autentifikácia + autorizácia</li>
                         <li><strong>Spring Data JPA</strong> — ORM s migráciami</li>
-                        <li><strong>Spring Cloud AWS</strong> — natívna AWS integrácia</li>
+                        <li><strong>Spring Cloud</strong> — modulárna integrácia s cloud službami</li>
                         <li><strong>Springdoc OpenAPI</strong> — automatická dokumentácia</li>
                         <li>Predchádzajúce skúsenosti s Java ekosystémom</li>
                     </ul>
@@ -617,7 +617,7 @@ public class PostController {
             </div>
             <aside class="notes">
                 Toto je Spring Boot. Jednoduchý kontrolér — anotácia označí triedu ako REST handler, ďalšia anotácia mapuje URL a metóda vracia DTO, ktoré Spring automaticky serializuje do JSON-u.
-                Spring Boot pokrýva všetky moduly, ktoré sme pre projekt potreboval: Spring Security pre autentifikáciu, Spring Data JPA pre objektovo-relačné mapovanie, Spring Cloud AWS pre integráciu s S3, Cognito a RDS, a Springdoc OpenAPI pre automatickú dokumentáciu API.
+                Spring Boot pokrýva všetky moduly, ktoré sme pre projekt potreboval: Spring Security pre autentifikáciu, Spring Data JPA pre objektovo-relačné mapovanie, Spring Cloud pre integráciu so spravovanými cloud službami, a Springdoc OpenAPI pre automatickú dokumentáciu API.
                 Java ako staticky typovaný jazyk znamená, že kompilátor odhalí typové chyby ešte pred spustením aplikácie. Pri použití AI nástrojov to znamená kvalitnejší generovaný kód, pretože nástroj má presný kontext.
                 A v neposlednom rade — mali sme už predchádzajúce skúsenosti s Java ekosystémom, takže sme mohli stavať na existujúcich znalostiach namiesto učenia sa novej syntaxe.
             </aside>
@@ -684,10 +684,10 @@ public class PostController {
             </div>
             <h4 class="auto-stage" style="--i:5">Kritériá hodnotenia</h4>
             <ul class="compact criteria-list">
-                <li class="auto-stage" style="--i:6">Konvencia v Spring Boot ekosystéme</li>
+                <li class="auto-stage" style="--i:6"><strong>Konvencia v Spring Boot ekosystéme</strong></li>
                 <li class="auto-stage" style="--i:7">Primeranosť voči rozsahu (6 entít, 1 vývojár)</li>
                 <li class="auto-stage" style="--i:8">Podpora AI nástrojov</li>
-                <li class="auto-stage" style="--i:9">Infraštruktúrna nenáročnosť</li>
+                <li class="auto-stage" style="--i:9"><strong>Infraštruktúrna nenáročnosť</strong></li>
             </ul>
             <aside class="notes">
                 Po výbere frameworku sme potrebovali rozhodnúť, ako organizovať samotný kód v API službe. Analyzovali sme štyri architektonické vzory.
@@ -965,14 +965,14 @@ db.users.deleteOne({ _id: "user-1234" });
                         <h4>MS SQL Server</h4>
                         <span class="elim-tech">Microsoft</span>
                     </div>
-                    <p class="elim-reason"><strong>Licenčné náklady</strong> a primárna orientácia na Windows — v rozpore s plánovanou Linux infraštruktúrou na AWS.</p>
+                    <p class="elim-reason"><strong>Licenčné náklady</strong> a primárna orientácia na Windows.</p>
                 </div>
             </div>
             <aside class="notes">
                 Aj v relačnej kategórii sme postupne vylúčili tri kandidátov.
                 MySQL má obmedzenejšiu podporu pokročilých dátových typov a po akvizícii Oraclom vznikli licenčné nejasnosti, ktoré pri produkčnom nasadení predstavujú riziko.
                 MariaDB je open-source fork MySQL s otvorenejším vývojom, ale jeho komunita je výrazne menšia, čo znamená menej dostupných materiálov a komunitných rozšírení.
-                MS SQL Server je výborný enterprise systém, ale má licenčné náklady a je primárne orientovaný na Windows ekosystém, zatiaľ čo naša infraštruktúra beží na Linuxe v AWS.
+                MS SQL Server je výborný enterprise systém, ale má licenčné náklady a je primárne orientovaný na Windows ekosystém, zatiaľ čo plánujeme Linux infraštruktúru.
                 Zostali jediný kandidát — PostgreSQL.
             </aside>
         </section>
@@ -1008,7 +1008,7 @@ VALUES (..., 'neexistujuci', ...);
                         <li>Open-source, žiadne licenčné riziká</li>
                         <li>Najväčšia rastúca komunita open-source DB</li>
                         <li>Spring Data JPA má prvotriednu podporu</li>
-                        <li>Spravovaná verzia dostupná cez AWS RDS</li>
+                        <li>Spravovaná verzia dostupná u cloud poskytovateľov</li>
                     </ul>
                 </div>
             </div>
@@ -1016,7 +1016,7 @@ VALUES (..., 'neexistujuci', ...);
                 Toto je PostgreSQL. Príklad ukazuje vytvorenie tabuľky s natívnym cudzím kľúčom na používateľa — databáza sama vynucuje, že author_id musí existovať. Pri pokuse vložiť neexistujúce ID dostaneme chybu už na úrovni databázy, nie až v aplikačnej logike.
                 PostgreSQL má pokročilé typy ako JSONB, ktoré kombinujú výhody NoSQL flexibility s relačnou konzistenciou. Je plne open-source, bez licenčných obmedzení.
                 Podľa rebríčka DB-Engines je PostgreSQL aktuálne najrýchlejšie rastúca databáza, čo znamená rastúce množstvo materiálov, knižníc a podpory. Projekt sa vyvíja od roku 1986, takže dlhodobá stabilita je garantovaná.
-                A v neposlednom rade — Spring Data JPA má pre PostgreSQL prvotriednu podporu a AWS RDS poskytuje spravovanú PostgreSQL inštanciu s automatickými zálohami.
+                A v neposlednom rade — Spring Data JPA má pre PostgreSQL prvotriednu podporu a väčšina cloud poskytovateľov ponúka spravovanú PostgreSQL inštanciu so zálohami.
             </aside>
         </section>
 
@@ -1077,14 +1077,12 @@ VALUES (..., 'neexistujuci', ...);
                 <div class="candidate fragment fade-up"><span class="candidate-name">MinIO</span><span class="candidate-desc">self-hosted S3</span></div>
                 <div class="candidate fragment fade-up"><span class="candidate-name">Google Cloud</span><span class="candidate-desc">GCS</span></div>
                 <div class="candidate fragment fade-up"><span class="candidate-name">Azure Blob</span><span class="candidate-desc">Microsoft</span></div>
-                <div class="candidate fragment fade-up"><span class="candidate-name">Amazon S3</span><span class="candidate-desc">AWS</span></div>
+                <div class="candidate fragment fade-up"><span class="candidate-name">Amazon S3</span><span class="candidate-desc">managed object store</span></div>
             </div>
             <h4 class="fragment fade-in">Kritériá hodnotenia</h4>
             <ul class="compact criteria-list">
                 <li class="fragment fade-in"><strong>Predpodpísané URL</strong> (priame stiahnutie z úložiska)</li>
-                <li class="fragment fade-in">Automatické škálovanie kapacity</li>
                 <li class="fragment fade-in">Java SDK + Spring Boot modul</li>
-                <li class="fragment fade-in">Architektonická kohézia s AWS</li>
             </ul>
             <aside class="notes">
                 Štvrtá voľba — úložisko pre študijné materiály. Platforma podporuje PDF, obrázky a ZIP archívy s maximom 50 MB na súbor.
@@ -1126,7 +1124,7 @@ VALUES (..., 'neexistujuci', ...);
                 Štyroch kandidátov sme vylúčili v dvoch skupinách.
                 Lokálny súborový systém je síce najjednoduchší, ale nepodporuje predpodpísané URL — každé stiahnutie by muselo prechádzať cez API a spotrebovávať pamäť aj šírku pásma. Kapacita je obmedzená diskom a pri zlyhaní inštancie strácame všetky súbory.
                 MinIO je open-source riešenie kompatibilné so S3, ale znamená vlastnú serverovú infraštruktúru — konfiguráciu, zálohovanie, bezpečnostné aktualizácie. Rovnaký dôvod, prečo sme vylúčili Keycloak pri autentifikácii.
-                Google Cloud Storage a Azure Blob sú technicky kvalitné alternatívy, ale zvyšok projektu už beží na AWS. Miešanie cloudov by znamenalo dva systémy prístupov, dvojnásobnú konfiguráciu a zvýšenú komplexnosť bez akéhokoľvek prínosu.
+                Google Cloud Storage a Azure Blob sú technicky kvalitné alternatívy, ale chceme držať infraštruktúru u jedného poskytovateľa. Miešanie cloudov by znamenalo dva systémy prístupov, dvojnásobnú konfiguráciu a zvýšenú komplexnosť bez akéhokoľvek prínosu.
             </aside>
         </section>
 
@@ -1136,7 +1134,7 @@ VALUES (..., 'neexistujuci', ...);
                 <h2>Amazon S3</h2>
                 <span class="choice-badge choice-chosen">zvolené</span>
             </div>
-            <p class="caption">Objektové úložisko od AWS s natívnou podporou predpodpísaných URL.</p>
+            <p class="caption">Objektové úložisko s natívnou podporou predpodpísaných URL.</p>
             <div class="two-col">
                 <div>
                     <pre><code class="language-java" data-trim>// Predpodpísaná URL — klient stiahne priamo zo S3
@@ -1157,8 +1155,8 @@ public String generateDownloadUrl(String key) {
                     <ul class="compact">
                         <li><strong>Predpodpísané URL</strong> — priame sťahovanie zo S3</li>
                         <li>Automatické škálovanie bez horného limitu</li>
-                        <li><strong>Spring Cloud AWS</strong> modul s S3 podporou</li>
-                        <li>Jednotná správa cez <strong>IAM</strong> (s Cognito)</li>
+                        <li><strong>Cloud SDK</strong> + Spring Cloud modul</li>
+                        <li>Jednotná správa prístupov v cloude (s ostatnými službami)</li>
                         <li>Bezplatná vrstva 5 GB pre rozbeh</li>
                     </ul>
                 </div>
@@ -1166,7 +1164,7 @@ public String generateDownloadUrl(String key) {
             <aside class="notes">
                 Zvolili sme Amazon S3. Ukážka kódu demonštruje kľúčovú funkciu — generovanie predpodpísanej URL s platnosťou jednej hodiny. Klient dostane od API len túto URL a binárne dáta sťahuje priamo zo S3, takže náš server nemusí prenášať megabajty súborov.
                 S3 sa škáluje automaticky bez horného limitu — z 5 GB v bezplatnej vrstve môže rásť na petabajty bez akejkoľvek migrácie.
-                Spring Cloud AWS poskytuje natívny modul pre S3, takže integrácia je triviálna. A keďže celý zvyšok stack-u beží na AWS, prístupy spravujeme jedným IAM systémom — jedna politika pokrýva S3 aj Cognito.
+                Spring Cloud poskytuje natívny modul pre S3, takže integrácia je triviálna. Plánujeme držať celý stack v jednom cloude, aby sme mali unifikovanú správu prístupov.
             </aside>
         </section>
 
@@ -1233,7 +1231,7 @@ public String generateDownloadUrl(String key) {
                 <div class="candidate fragment fade-up"><span class="candidate-name">Vlastné JWT</span><span class="candidate-desc">in-house</span></div>
                 <div class="candidate fragment fade-up"><span class="candidate-name">Keycloak</span><span class="candidate-desc">open-source</span></div>
                 <div class="candidate fragment fade-up"><span class="candidate-name">Auth0</span><span class="candidate-desc">SaaS (Okta)</span></div>
-                <div class="candidate fragment fade-up"><span class="candidate-name">Amazon Cognito</span><span class="candidate-desc">AWS</span></div>
+                <div class="candidate fragment fade-up"><span class="candidate-name">Amazon Cognito</span><span class="candidate-desc">managed identity</span></div>
             </div>
             <h4 class="fragment fade-in">Kritériá hodnotenia</h4>
             <ul class="compact criteria-list">
@@ -1245,7 +1243,7 @@ public String generateDownloadUrl(String key) {
             </ul>
             <aside class="notes">
                 Piata voľba — autentifikácia. Heslá sú najcitlivejší typ dát, ktoré spravuje typický backend. Hashovanie, ochrana proti brute-force útokom, obnova zabudnutého hesla, verifikácia emailu — to všetko sme nechceli mať vo svojej zodpovednosti.
-                Analyzovali sme štyri prístupy: vlastná JWT implementácia, open-source Keycloak, SaaS riešenie Auth0 a spravované AWS Cognito.
+                Analyzovali sme štyri prístupy: vlastná JWT implementácia, open-source Keycloak, SaaS riešenie Auth0 a spravované Cognito.
             </aside>
         </section>
 
@@ -1275,13 +1273,13 @@ public String generateDownloadUrl(String key) {
                         <h4>Auth0</h4>
                         <span class="elim-tech">SaaS / Okta</span>
                     </div>
-                    <p class="elim-reason">Štandard pre SaaS autentifikáciu, ale <strong>B2B pricing</strong> — bezplatná vrstva limituje aktívnych používateľov. Mimo AWS ekosystém.</p>
+                    <p class="elim-reason">Štandard pre SaaS autentifikáciu, ale <strong>B2B pricing</strong> — bezplatná vrstva limituje aktívnych používateľov. Mimo náš plánovaný cloud stack.</p>
                 </div>
             </div>
             <aside class="notes">
                 Vlastné JWT sme vylúčili hneď na začiatku — preberať si zodpovednosť za hashovanie hesiel a ochranu proti útokom je bezpečnostné riziko, ktoré nemá prínos voči hotovým riešeniam.
                 Keycloak je vyspelý open-source server s plnou podporou OIDC, ale vyžaduje vlastnú aplikáciu, vlastnú databázu a vlastnú údržbu. Analogický dôvod ako pri MinIO — infraštruktúrny overhead.
-                Auth0 je priemyselný štandard pre SaaS, ale cenový model je nastavený na B2B — bezplatná vrstva obmedzuje aktívnych používateľov a pokročilé funkcie. Navyše Auth0 je mimo AWS ekosystém, čo by lámalo unifikovanú správu prístupov.
+                Auth0 je priemyselný štandard pre SaaS, ale cenový model je nastavený na B2B — bezplatná vrstva obmedzuje aktívnych používateľov a pokročilé funkcie. Navyše Auth0 je mimo náš plánovaný cloud stack, čo by lámalo unifikovanú správu prístupov.
             </aside>
         </section>
 
@@ -1291,7 +1289,7 @@ public String generateDownloadUrl(String key) {
                 <h2>Amazon Cognito</h2>
                 <span class="choice-badge choice-chosen">zvolené</span>
             </div>
-            <p class="caption">Spravovaná služba pre autentifikáciu od AWS. Heslá nikdy nezíde z Cognita.</p>
+            <p class="caption">Spravovaná služba pre autentifikáciu. Heslá nikdy nezíde z Cognita.</p>
             <div class="two-col">
                 <div>
                     <pre><code class="language-properties" data-trim># V Spring Boot stačí jeden riadok
@@ -1312,15 +1310,15 @@ spring.security.oauth2.resourceserver.jwt
                         <li><strong>Nulová zodpovednosť za heslá</strong></li>
                         <li>Spring Security validuje JWT automaticky cez JWKS</li>
                         <li>Free tier: <strong>50 000 MAU mesačne</strong></li>
-                        <li>Jednotná správa cez <strong>IAM</strong> (s S3)</li>
-                        <li>Natívna integrácia v AWS ekosystéme</li>
+                        <li>Jednotná správa prístupov spolu s úložiskom</li>
+                        <li>Natívna integrácia v cloud ekosystéme</li>
                     </ul>
                 </div>
             </div>
             <aside class="notes">
                 Zvolili sme Amazon Cognito. Z hľadiska kódu je integrácia takmer triviálna — v Spring Boot stačí nakonfigurovať jediný parameter, ktorý ukazuje na JWKS endpoint Cognita. Spring Security potom automaticky validuje každý prichádzajúci token bez toho, aby sme museli písať vlastný kód.
                 Z hľadiska bezpečnosti Cognito spravuje úplne všetko, čo by bolo na nás pri vlastnej implementácii — hashovanie hesiel, ochrana proti brute-force útokom, verifikácia emailov, obnova hesla, JWT vydávanie a rotácia podpisových kľúčov.
-                Bezplatná vrstva pokrýva 50 000 aktívnych používateľov mesačne, čo je rádovo viac, než kedy bude mať jedna katedra. A Cognito sa spravuje rovnakými IAM politikami ako S3 — jednotná správa prístupov pre celý stack.
+                Bezplatná vrstva pokrýva 50 000 aktívnych používateľov mesačne, čo je rádovo viac, než kedy bude mať jedna katedra. A Cognito sa spravuje rovnakými politikami ako úložisko súborov — jednotná správa prístupov pre celý stack.
             </aside>
         </section>
 
